@@ -16,9 +16,10 @@ Yearly return and worst fall, medians of 8 random orderings (4 for ten years). â
 | A, no filter | 10.0%, fall 40.1% | 15.6%, fall 21.6% | 11.2%, fall 40.7% |
 | C, B above 200-day average | 12.0%, fall 39.0% | 15.8%, fall 20.7% | 12.9%, fall 38.9% |
 | Nifty 500, price only | 16.1%, fall 38.2% | 10.1%, fall 18.8% | 13.0%, fall 38.3% |
+| Nifty 500 with dividends (TRI) | 17.5%, fall 38.1% | 11.1%, fall 18.6% | 14.2%, fall 38.1% |
 
 - **B beat A in both halves**, on return and on worst fall. That is why it is the default.
-- **Over ten years B did not beat the index.** It trailed badly in the first half and led in the second. The index figures leave out dividends, which would add to its lead. The books leave dividends out too.
+- **Over ten years B did not beat the index.** It trailed badly in the first half and led in the second. With dividends the index made 14.2% a year against 12.5% for B. The books leave their own dividends out, so the true gap is somewhat smaller than that.
 - **The 200-day rule made little difference.** C earned slightly more over ten years with a slightly larger fall, and did a little worse in the recent half.
 
 ## By year

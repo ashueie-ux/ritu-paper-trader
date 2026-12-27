@@ -349,14 +349,14 @@ def reconcile(p, actions):
 # ---------------------------------------------------------------- benchmark
 
 def fetch_tri(first, last):
-    """Nifty 500 total-return closes from NSE Indices, {date: value}. Empty when the site cannot be reached."""
+    """Nifty 500 total-return closes from NSE Indices, {date: value}. Empty when the site cannot be reached. At most one year a call."""
     cinfo = {"name": "NIFTY 500", "startDate": f"{first:%d-%b-%Y}", "endDate": f"{last:%d-%b-%Y}", "indexName": "NIFTY 500"}
-    req = urllib.request.Request("https://www.niftyindices.com/Backpage.aspx/getTotalReturnIndexString",
+    req = urllib.request.Request("https://www.niftyindices.com/BackPage/getTotalReturnIndexString",
                                  data=json.dumps({"cinfo": str(cinfo)}).encode(),
                                  headers={"User-Agent": "Mozilla/5.0", "Content-Type": "application/json; charset=UTF-8"})
     try:
         with urllib.request.urlopen(req, timeout=40) as r:
-            rows = json.loads(json.loads(r.read())["d"])
+            rows = json.loads(r.read())
         return {str(pd.to_datetime(x["Date"], format="%d %b %Y").date()): float(x["TotalReturnsIndex"]) for x in rows}
     except Exception as e:  # the benchmark is a yardstick only, so it can never stop the ledger
         print(f"Nifty 500 TRI not available ({type(e).__name__}). The dashboard says so.")
@@ -364,8 +364,10 @@ def fetch_tri(first, last):
 
 
 def update_tri(first, last):
-    got = fetch_tri(first, last)
     old = pd.read_csv(TRI) if TRI.exists() else pd.DataFrame(columns=["date", "tri"])
+    if len(old):
+        first = max(first, date.fromisoformat(old.date.iloc[-1]))
+    got = fetch_tri(first, min(last, first + timedelta(360)))
     if got:
         new = pd.DataFrame(sorted(got.items()), columns=["date", "tri"])
         old = pd.concat([old, new]) if len(old) else new
