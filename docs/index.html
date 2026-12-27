@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ritu Tank paper trading</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--text:#191919;--muted:#666;--line:#e3e3e0;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--good:#006c10;--bad:#b32626;--on:#17a34a;--off:#d93636}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--text:#efefef;--muted:#9c9c9c;--line:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--good:#3fc455;--bad:#f08080;--on:#2fc765;--off:#ee5a5a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:36px 0 10px}
+p{margin:6px 0}.muted{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tile .name{display:flex;align-items:center;gap:8px;font-weight:600}
+.key{width:16px;height:3px;border-radius:2px;flex:none}
+.big{font-size:28px;font-weight:650;margin:6px 0 2px}
+dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:10px 0 0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.alert{border-left:4px solid var(--bad);margin-top:16px}.alert ul{margin:4px 0 0;padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 14px 7px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.up{color:var(--good)}.down{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}
+#chart{position:relative}#chart svg{display:block;width:100%;height:300px;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;display:none;white-space:nowrap}
+#tip div{display:flex;align-items:center;gap:8px}#tip b{min-width:52px;text-align:right}
+select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.row h2{margin-bottom:0}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.agent{--c:var(--muted);text-align:center;border-top:4px solid var(--c)}
+.agent.working{--c:var(--on)}.agent.off{--c:var(--off)}
+.agent svg{width:120px;height:120px;display:block;margin:0 auto 6px;overflow:visible}
+.agent h3{font-size:16px;margin:0}.agent p{font-size:13px;margin:4px 0 0}
+.state{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;margin-top:6px}
+.state i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.agent .open,.agent .screen{display:none}.agent.working .open,.agent.working .screen{display:inline}.agent.working .shut,.agent.working .zz{display:none}
+.agent .warn{color:var(--bad);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+.working .bot{animation:bob 1.6s ease-in-out infinite}.working .bulb,.working .state i{animation:glow 1.2s ease-in-out infinite}
+.working .armL{animation:tap .5s ease-in-out infinite}.working .armR{animation:tap .5s ease-in-out .25s infinite}
+.working .open{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}.off .zz{animation:drift 3s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes glow{50%{opacity:.35}}@keyframes tap{50%{transform:translateY(-4px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes drift{50%{transform:translate(3px,-4px);opacity:.4}}
+details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ritu Tank paper trading</h1>
+<p class="muted" id="asof"></p>
+<p><a href="paper-trading.xlsx" download>Download the Excel report</a></p>
+<div id="alerts"></div>
+<h2>Agents</h2>
+<div class="agents" id="agents"></div>
+<h2>Books</h2>
+<div class="tiles" id="tiles"></div>
+<h2>Is the strategy proven?</h2>
+<p class="muted" id="gatenote"></p>
+<div class="card scroll" id="gates"></div>
+<h2>Paper gate</h2>
+<p class="muted">The improvement agent stays locked until the default book passes all three.</p>
+<div class="card scroll" id="gate6"></div>
+<h2>Growth of ₹100</h2>
+<div class="card"><div class="legend" id="legend"></div><div id="chart"></div><details><summary>Show as a table</summary><div class="scroll" id="curve"></div></details></div>
+<h2 id="planh">Next orders</h2>
+<div class="card scroll" id="plan"></div>
+<div class="row"><h2>Holdings</h2><select id="pick" aria-label="Book"></select></div>
+<div class="card scroll" id="hold" style="margin-top:10px"></div>
+<h2>Sector allocation</h2><div class="card scroll" id="sectors"></div>
+<h2>Recent trades</h2><div class="card scroll" id="trades"></div>
+<h2>Waiting for a retest</h2>
+<p class="muted">Stocks that broke above their two-year high. A paper buy needs a pullback into the zone, then an opening price inside it.</p>
+<details class="card"><summary id="waitn"></summary><div class="scroll" id="waiting"></div></details>
+<h2>Retests not bought</h2><div class="card scroll" id="skips"></div>
+<p class="muted" style="margin-top:36px">Simulated trades with virtual money. No real orders are placed. This is not investment advice.</p>
+</main>
+<script>
+const D = {"plan": {"as_of": "2026-12-24", "for": "2026-12-28", "waiting": 87, "books": {"A": {"sell": [], "buy": [{"symbol": "COFORGE", "zone_low": 2108.0, "zone_high": 2185.6, "stop": 1489.4, "target": 3363.1, "close": 2180.0, "qty": 11}]}, "B": {"sell": [], "buy": [{"symbol": "COFORGE", "zone_low": 2108.0, "zone_high": 2185.6, "stop": 1489.4, "target": 3363.1, "close": 2180.0, "qty": 11}]}, "C": {"sell": [], "buy": [{"symbol": "COFORGE", "zone_low": 2108.0, "zone_high": 2185.6, "stop": 1489.4, "target": 3363.1, "close": 2180.0, "qty": 11}]}}}, "alerts": {"date": "2026-12-24", "alerts": []}, "books": [{"id": "A", "label": "A: weekly retest", "role": "control", "why": "The original rules without a volume filter", "retired": null, "sessions": 0, "closed": 0, "win_rate": null, "avg_win": null, "avg_loss": null, "expectancy_r": null, "gate6": {"at least 63 sessions": false, "at least 30 closed trades": false, "inside the backtest's range": false}, "gate6_passed": false, "inside": null, "expected": null, "capital": 1000000, "equity": 1000000.0, "cash": 1000000.0, "return": 0.0, "max_fall": 0.0, "fall_now": 0.0, "open_risk": 0.0, "sectors": [], "holdings": [], "curve": []}, {"id": "B", "label": "B: quiet retest", "role": "default", "why": "Best mix of return and fall in the backtest", "retired": null, "sessions": 0, "closed": 0, "win_rate": null, "avg_win": null, "avg_loss": null, "expectancy_r": null, "gate6": {"at least 63 sessions": false, "at least 30 closed trades": false, "inside the backtest's range": false}, "gate6_passed": false, "inside": null, "expected": null, "capital": 1000000, "equity": 1000000.0, "cash": 1000000.0, "return": 0.0, "max_fall": 0.0, "fall_now": 0.0, "open_risk": 0.0, "sectors": [], "holdings": [], "curve": []}, {"id": "C", "label": "C: B above 200-day average", "role": "comparison", "why": "Does the owner's 200-day rule help?", "retired": null, "sessions": 0, "closed": 0, "win_rate": null, "avg_win": null, "avg_loss": null, "expectancy_r": null, "gate6": {"at least 63 sessions": false, "at least 30 closed trades": false, "inside the backtest's range": false}, "gate6_passed": false, "inside": null, "expected": null, "capital": 1000000, "equity": 1000000.0, "cash": 1000000.0, "return": 0.0, "max_fall": 0.0, "fall_now": 0.0, "open_risk": 0.0, "sectors": [], "holdings": [], "curve": []}], "warnings": [], "dates": [], "start": "2026-12-24", "default": "B", "benchmark": {"price": [], "tri": []}, "unlocked": false, "gates": [{"gate": "0. Rules written down", "limit": "Every rule can be computed", "result": "Yes", "status": "PASS"}, {"gate": "1. Engine correct", "limit": "Matches the original, never uses later prices", "result": "1,854 of 1,854 entries match. Return and worst fall match", "status": "PASS"}, {"gate": "2. Enough trades", "limit": "200 or more", "result": "235", "status": "PASS"}, {"gate": "2. Average result per trade", "limit": "Above 0R after costs", "result": "+0.70R", "status": "PASS"}, {"gate": "2. Winning years", "limit": "65% of years", "result": "6 of 10, and none was unseen", "status": "FAIL"}, {"gate": "2. Delisted stocks included", "limit": "Yes", "result": "No, only 6 of 2,674 stocks stop trading", "status": "FAIL"}, {"gate": "3. Costs doubled", "limit": "Still positive", "result": "+0.68R", "status": "PASS"}, {"gate": "3. Best 5% of trades removed", "limit": "Still positive", "result": "+0.45R", "status": "PASS"}, {"gate": "3. Each setting moved about 20%", "limit": "Still positive", "result": "Positive in all 14 cases", "status": "PASS"}, {"gate": "4. Beats random entries", "limit": "95% of random runs", "result": "99.4% overall, but 44% in 2017 to 2021", "status": "PASS"}, {"gate": "4. Risk that the filter was picked by luck", "limit": "Below 20%", "result": "60%", "status": "FAIL"}, {"gate": "4. Sharpe after counting all attempts", "limit": "Above 95%", "result": "93%", "status": "FAIL"}, {"gate": "5. Test on unseen years", "limit": "One clean run", "result": "No unseen years are left", "status": "UNKNOWN"}], "as_of": "2026-12-24", "nifty": {"price": null, "tri": null}, "waiting": [{"symbol": "ACUTAAS", "breakout": "2026-12-24", "zone_low": 4265.4, "zone_high": 4382.3, "stop": 3031.1, "target": 7194.6}, {"symbol": "AEGISLOG", "breakout": "2026-12-24", "zone_low": 1422.0, "zone_high": 1528.7, "stop": 1080.2, "target": 2481.3}, {"symbol": "APLLTD", "breakout": "2026-12-24", "zone_low": 1121.0, "zone_high": 1132.8, "stop": 748.25, "target": 1629.8}, {"symbol": "ENGINERSIN", "breakout": "2026-12-24", "zone_low": 312.45, "zone_high": 323.65, "stop": 235.34, "target": 483.75}, {"symbol": "FINEORG", "breakout": "2026-12-24", "zone_low": 6622.0, "zone_high": 6727.0, "stop": 4802.0, "target": 9598.0}, {"symbol": "FORCEMOT", "breakout": "2026-12-24", "zone_low": 24475.0, "zone_high": 26450.0, "stop": 16184.0, "target": 36716.0}, {"symbol": "LAURUSLABS", "breakout": "2026-12-24", "zone_low": 2738.0, "zone_high": 2846.0, "stop": 1769.4, "target": 4774.05}, {"symbol": "LUMAXTECH", "breakout": "2026-12-24", "zone_low": 2339.3, "zone_high": 2537.8, "stop": 1711.3, "target": 3854.4}, {"symbol": "ZIMLAB", "breakout": "2026-12-24", "zone_low": 148.81, "zone_high": 164.39, "stop": 106.0, "target": 269.47}, {"symbol": "BLSE", "breakout": "2026-12-18", "zone_low": 162.28, "zone_high": 169.9, "stop": 136.8, "target": 277.65}, {"symbol": "CENTUM", "breakout": "2026-12-18", "zone_low": 4802.3, "zone_high": 4999.5, "stop": 3255.1, "target": 7954.8}, {"symbol": "DATAPATTNS", "breakout": "2026-12-18", "zone_low": 4829.9, "zone_high": 5000.0, "stop": 3602.0, "target": 7869.0}, {"symbol": "GLENMARK", "breakout": "2026-12-18", "zone_low": 3025.0, "zone_high": 3080.7, "stop": 2101.6, "target": 4319.4}, {"symbol": "INOXINDIA", "breakout": "2026-12-18", "zone_low": 2339.0, "zone_high": 2396.9, "stop": 1806.0, "target": 3725.6}, {"symbol": "MINDACORP", "breakout": "2026-12-18", "zone_low": 721.65, "zone_high": 769.0, "stop": 580.0, "target": 1069.5}, {"symbol": "SCPL", "breakout": "2026-12-18", "zone_low": 740.9, "zone_high": 770.0, "stop": 536.0, "target": 1266.65}, {"symbol": "SHAILY", "breakout": "2026-12-18", "zone_low": 3365.0, "zone_high": 3615.2, "stop": 2712.1, "target": 5459.5}, {"symbol": "SUNPHARMA", "breakout": "2026-12-18", "zone_low": 1990.5, "zone_high": 2046.9, "stop": 1719.1, "target": 2510.1}, {"symbol": "ZYDUSLIFE", "breakout": "2026-12-18", "zone_low": 1250.0, "zone_high": 1266.6, "stop": 1086.0, "target": 1697.7}, {"symbol": "CRAFTSMAN", "breakout": "2026-12-11", "zone_low": 12192.0, "zone_high": 12559.0, "stop": 9131.0, "target": 18666.5}, {"symbol": "ETERNAL", "breakout": "2026-12-11", "zone_low": 371.45, "zone_high": 382.0, "stop": 281.45, "target": 551.4}, {"symbol": "GLOBAL", "breakout": "2026-12-11", "zone_low": 145.09, "zone_high": 151.09, "stop": 81.6, "target": 228.82}, {"symbol": "NELCAST", "breakout": "2026-12-11", "zone_low": 168.98, "zone_high": 180.9, "stop": 102.32, "target": 275.82}, {"symbol": "PRIVISCL", "breakout": "2026-12-11", "zone_low": 3667.0, "zone_high": 3785.3, "stop": 3154.0, "target": 4999.8}, {"symbol": "SBC", "breakout": "2026-12-11", "zone_low": 71.06, "zone_high": 73.5, "stop": 33.56, "target": 122.73}, {"symbol": "AARTIPHARM", "breakout": "2026-12-04", "zone_low": 990.7, "zone_high": 1047.25, "stop": 650.8, "target": 1509.5}, {"symbol": "ACUTAAS", "breakout": "2026-12-04", "zone_low": 4075.0, "zone_high": 4134.0, "stop": 3025.0, "target": 6698.0}, {"symbol": "AETHER", "breakout": "2026-12-04", "zone_low": 1748.1, "zone_high": 1814.1, "stop": 1376.0, "target": 2827.75}, {"symbol": "AKUMS", "breakout": "2026-12-04", "zone_low": 819.55, "zone_high": 838.8, "stop": 653.6, "target": 1268.3}, {"symbol": "BOSCHLTD", "breakout": "2026-12-04", "zone_low": 2540.0, "zone_high": 2623.75, "stop": 1985.25, "target": 3817.0}, {"symbol": "DIVISLAB", "breakout": "2026-12-04", "zone_low": 11442.0, "zone_high": 11824.0, "stop": 7177.0, "target": 18000.5}, {"symbol": "FLUOROCHEM", "breakout": "2026-12-04", "zone_low": 4932.7, "zone_high": 5018.9, "stop": 4086.7, "target": 7121.2}, {"symbol": "HAL", "breakout": "2026-12-04", "zone_low": 5127.7, "zone_high": 5165.0, "stop": 4461.0, "target": 6850.9}, {"symbol": "HEGAM", "breakout": "2026-12-04", "zone_low": 293.36, "zone_high": 317.4, "stop": 191.71, "target": 466.71}, {"symbol": "ICIL", "breakout": "2026-12-04", "zone_low": 591.6, "zone_high": 597.7, "stop": 371.3, "target": 978.5}, {"symbol": "KRISHNADEF", "breakout": "2026-12-04", "zone_low": 1366.0, "zone_high": 1400.0, "stop": 965.3, "target": 2135.0}, {"symbol": "MANAKSTEEL", "breakout": "2026-12-04", "zone_low": 127.33, "zone_high": 132.3, "stop": 65.11, "target": 219.49}, {"symbol": "NINSYS", "breakout": "2026-12-04", "zone_low": 1005.15, "zone_high": 1008.0, "stop": 683.15, "target": 1734.95}, {"symbol": "SANSERA", "breakout": "2026-12-04", "zone_low": 4798.4, "zone_high": 4849.9, "stop": 3100.9, "target": 8102.2}, {"symbol": "SONACOMS", "breakout": "2026-12-04", "zone_low": 919.0, "zone_high": 934.9, "stop": 701.15, "target": 1432.1}, {"symbol": "STYLEBAAZA", "breakout": "2026-12-04", "zone_low": 500.15, "zone_high": 545.0, "stop": 262.65, "target": 860.05}, {"symbol": "FINEORG", "breakout": "2026-11-27", "zone_low": 5410.5, "zone_high": 5666.0, "stop": 4692.0, "target": 7476.0}, {"symbol": "GLENMARK", "breakout": "2026-11-27", "zone_low": 2640.0, "zone_high": 2714.0, "stop": 2101.6, "target": 3602.9}, {"symbol": "MCX", "breakout": "2026-11-27", "zone_low": 3772.6, "zone_high": 3774.0, "stop": 2565.5, "target": 5617.0}, {"symbol": "OLIL", "breakout": "2026-11-27", "zone_low": 362.95, "zone_high": 376.45, "stop": 254.7, "target": 570.46}, {"symbol": "SCPL", "breakout": "2026-11-27", "zone_low": 685.0, "zone_high": 697.0, "stop": 454.4, "target": 1203.97}, {"symbol": "ABDL", "breakout": "2026-11-20", "zone_low": 757.7, "zone_high": 768.0, "stop": 580.0, "target": 1153.9}, {"symbol": "ASAHIINDIA", "breakout": "2026-11-13", "zone_low": 1031.0, "zone_high": 1074.0, "stop": 830.2, "target": 1372.9}, {"symbol": "GLAND", "breakout": "2026-11-13", "zone_low": 3132.8, "zone_high": 3208.6, "stop": 2299.2, "target": 4843.6}, {"symbol": "PAYTM", "breakout": "2026-11-13", "zone_low": 1849.9, "zone_high": 1855.5, "stop": 1116.4, "target": 2780.4}, {"symbol": "PNB", "breakout": "2026-11-13", "zone_low": 132.3, "zone_high": 135.15, "stop": 100.45, "target": 171.8}, {"symbol": "ANANDRATHI", "breakout": "2026-11-08", "zone_low": 2252.0, "zone_high": 2290.0, "stop": 1848.0, "target": 3226.15}, {"symbol": "AUROPHARMA", "breakout": "2026-11-08", "zone_low": 1712.0, "zone_high": 1740.0, "stop": 1476.5, "target": 2374.0}, {"symbol": "EMCURE", "breakout": "2026-11-08", "zone_low": 2003.8, "zone_high": 2100.7, "stop": 1716.0, "target": 2894.9}, {"symbol": "ICICIBANK", "breakout": "2026-11-08", "zone_low": 1477.1, "zone_high": 1500.0, "stop": 1291.0, "target": 1812.4}, {"symbol": "MARICO", "breakout": "2026-11-08", "zone_low": 870.65, "zone_high": 889.1, "stop": 756.85, "target": 1072.4}, {"symbol": "MOTILALOFS", "breakout": "2026-11-08", "zone_low": 1041.0, "zone_high": 1097.1, "stop": 835.1, "target": 1579.3}, {"symbol": "NAVINFLUOR", "breakout": "2026-11-08", "zone_low": 8557.5, "zone_high": 8949.5, "stop": 7289.0, "target": 12459.0}, {"symbol": "PANACHE", "breakout": "2026-11-08", "zone_low": 669.55, "zone_high": 682.9, "stop": 383.5, "target": 1128.1}, {"symbol": "SHYAMMETL", "breakout": "2026-11-08", "zone_low": 1200.2, "zone_high": 1240.5, "stop": 916.1, "target": 1735.0}, {"symbol": "DIVISLAB", "breakout": "2026-10-30", "zone_low": 9619.5, "zone_high": 9740.0, "stop": 6530.5, "target": 13832.5}, {"symbol": "KRISHANA", "breakout": "2026-10-30", "zone_low": 209.88, "zone_high": 216.0, "stop": 126.25, "target": 341.14}, {"symbol": "LAURUSLABS", "breakout": "2026-10-30", "zone_low": 2060.1, "zone_high": 2089.0, "stop": 1342.9, "target": 3260.05}, {"symbol": "MBAPL", "breakout": "2026-10-30", "zone_low": 171.0, "zone_high": 174.94, "stop": 106.41, "target": 273.32}, {"symbol": "SONACOMS", "breakout": "2026-10-30", "zone_low": 817.6, "zone_high": 844.0, "stop": 591.6, "target": 1250.3}, {"symbol": "CUPID", "breakout": "2026-10-01", "zone_low": 293.88, "zone_high": 299.0, "stop": 111.71, "target": 556.18}, {"symbol": "NRL", "breakout": "2026-09-18", "zone_low": 136.33, "zone_high": 143.4, "stop": 50.8, "target": 241.7}, {"symbol": "WHEELS", "breakout": "2026-09-11", "zone_low": 1700.0, "zone_high": 1808.0, "stop": 1028.25, "target": 2910.15}, {"symbol": "BHAGERIA", "breakout": "2026-09-04", "zone_low": 274.8, "zone_high": 287.4, "stop": 148.51, "target": 447.29}, {"symbol": "TFCILTD", "breakout": "2026-08-21", "zone_low": 117.99, "zone_high": 119.5, "stop": 64.1, "target": 188.0}, {"symbol": "GLAND", "breakout": "2026-08-07", "zone_low": 2502.9, "zone_high": 2586.0, "stop": 1591.6, "target": 3598.4}, {"symbol": "MARINE", "breakout": "2026-08-07", "zone_low": 304.0, "zone_high": 333.0, "stop": 150.86, "target": 515.14}, {"symbol": "SANSERA", "breakout": "2026-08-07", "zone_low": 3259.5, "zone_high": 3457.5, "stop": 2025.0, "target": 5698.7}, {"symbol": "SKYGOLD", "breakout": "2026-08-07", "zone_low": 660.65, "zone_high": 689.9, "stop": 310.8, "target": 1133.75}, {"symbol": "VARROC", "breakout": "2026-08-07", "zone_low": 664.9, "zone_high": 694.7, "stop": 462.0, "target": 927.4}, {"symbol": "IRISDOREME", "breakout": "2026-07-31", "zone_low": 47.83, "zone_high": 48.9, "stop": 26.35, "target": 71.45}, {"symbol": "NYKAA", "breakout": "2026-07-03", "zone_low": 302.0, "zone_high": 309.75, "stop": 232.05, "target": 421.88}, {"symbol": "ANANDRATHI", "breakout": "2026-06-25", "zone_low": 1867.5, "zone_high": 1887.0, "stop": 1451.5, "target": 2764.0}, {"symbol": "SHRIPISTON", "breakout": "2026-06-25", "zone_low": 3739.7, "zone_high": 3860.0, "stop": 2780.7, "target": 5418.8}, {"symbol": "RADICO", "breakout": "2026-06-19", "zone_low": 3561.1, "zone_high": 3679.0, "stop": 2500.0, "target": 4858.0}, {"symbol": "ACUTAAS", "breakout": "2026-05-22", "zone_low": 2745.0, "zone_high": 2849.9, "stop": 1570.0, "target": 4640.8}, {"symbol": "APOLLO", "breakout": "2026-05-22", "zone_low": 343.9, "zone_high": 354.7, "stop": 179.5, "target": 576.09}, {"symbol": "ARVIND", "breakout": "2026-05-22", "zone_low": 435.0, "zone_high": 459.65, "stop": 286.0, "target": 644.5}, {"symbol": "POLYCAB", "breakout": "2026-05-08", "zone_low": 8610.5, "zone_high": 8722.0, "stop": 6663.0, "target": 11908.5}, {"symbol": "BHEL", "breakout": "2026-04-24", "zone_low": 325.9, "zone_high": 335.35, "stop": 239.17, "target": 465.58}, {"symbol": "SILGO", "breakout": "2025-08-22", "zone_low": 54.77, "zone_high": 57.3, "stop": 42.04, "target": 89.95}, {"symbol": "LUPIN", "breakout": "2024-07-05", "zone_low": 1632.35, "zone_high": 1728.0, "stop": 1493.3, "target": 2571.75}], "trades": [], "skips": [], "research": [{"date": "2026-12-27", "action": "started", "id": "C", "why": "Comparison. B plus the owner's 200-day rule"}, {"date": "2026-12-27", "action": "started", "id": "B", "why": "Default. Better return and smaller worst fall than A in both halves of the backtest"}, {"date": "2026-12-27", "action": "started", "id": "A", "why": "Control. The frozen study's rules without a volume filter"}]};
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const inr = x => (x < 0 ? "-" : "") + "₹" + Math.abs(Math.round(x)).toLocaleString("en-IN");
+const num = x => Number(x).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const pct = x => x == null ? "–" : (x > 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
+const day = s => s ? new Date(s + "T00:00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"}) : "–";
+const tone = x => x > 0.0005 ? "up" : x < -0.0005 ? "down" : "";
+// columns: [heading, value(row), numeric?, class(row)?]
+function table(target, cols, rows, empty) {
+  target.replaceChildren();
+  if (!rows.length) { target.append(el("p", empty, "muted")); return; }
+  const t = el("table"), h = el("tr");
+  cols.forEach(c => h.append(el("th", c[0], c[2] ? "n" : "")));
+  t.append(h);
+  rows.forEach(r => { const tr = el("tr"); cols.forEach(c => tr.append(el("td", c[1](r), (c[2] ? "n " : "") + (c[3] ? c[3](r) : "")))); t.append(tr); });
+  target.append(t);
+}
+const P = D.books, live = P.filter(p => !p.retired), color = {};
+P.forEach((p, i) => color[p.id] = `var(--s${i % 6 + 1})`);
+$("asof").textContent = `Prices to ${day(D.as_of)}. First session after ${day(D.start)} with ${live[0] ? inr(live[0].capital) : ""} of virtual money in each book.`;
+const notes = [...D.alerts.alerts];
+if (notes.length) { const c = el("div", null, "card alert"), u = el("ul"); c.append(el("strong", "Needs attention")); notes.forEach(n => u.append(el("li", n))); c.append(u); $("alerts").append(c); }
+if (D.warnings.length) { const c = el("div", null, "card"), u = el("ul"); c.style.marginTop = "16px"; u.style.cssText = "margin:4px 0 0;padding-left:20px"; c.append(el("strong", "Close to a limit")); D.warnings.forEach(n => u.append(el("li", n))); c.append(u); $("alerts").append(c); }
+live.forEach(p => {
+  const c = el("div", null, "card tile"), n = el("div", null, "name"), k = el("span", null, "key"); k.style.background = color[p.id];
+  n.append(k, el("span", p.label)); c.append(n, el("div", inr(p.equity), "big"), el("div", pct(p.return) + " since start", tone(p.return)));
+  const dl = el("dl");
+  [["Nifty 500 with dividends", pct(D.nifty.tri)], ["Nifty 500, price only", pct(D.nifty.price)], ["Fall from peak now", (p.fall_now * 100).toFixed(1) + "%"], ["Worst fall", (p.max_fall * 100).toFixed(1) + "%"], ["Stocks held", p.holdings.length], ["Cash", inr(p.cash)],
+   ["At risk to sell levels", (p.open_risk * 100).toFixed(1) + "%"], ["Closed trades", p.closed], ["Winning trades", p.win_rate == null ? "–" : (p.win_rate * 100).toFixed(0) + "%"], ["Average win / loss", p.closed ? pct(p.avg_win) + " / " + pct(p.avg_loss) : "–"]].forEach(([a, b]) => dl.append(el("dt", a), el("dd", b)));
+  c.append(dl); $("tiles").append(c);
+});
+// chart
+const series = [...live.map(p => ({name: p.label, color: color[p.id], v: [100, ...p.curve]})),
+                ...(D.benchmark.tri.some(v => v != null) ? [{name: "Nifty 500 with dividends", color: "var(--muted)", dash: "6 4", v: [100, ...D.benchmark.tri]}] : [{name: "Nifty 500, price only", color: "var(--muted)", dash: "2 4", v: [100, ...D.benchmark.price]}])];
+const X = [D.start, ...D.dates];
+series.forEach(s => { const a = el("span"), k = el("i", null, "key"); k.style.background = s.dash ? `repeating-linear-gradient(90deg,${s.color} 0 5px,transparent 5px 8px)` : s.color; a.append(k, el("span", s.name)); $("legend").append(a); });
+function draw() {
+  const box = $("chart"); box.replaceChildren();
+  if (X.length < 2) { box.append(el("p", "The chart starts after the first trading session.", "muted")); return; }
+  const W = Math.max(box.clientWidth, 280), H = 300, L = 44, R = 12, T = 10, B = 26, ns = "http://www.w3.org/2000/svg";
+  const all = series.flatMap(s => s.v).filter(v => v != null); let lo = Math.min(...all), hi = Math.max(...all);
+  const raw = Math.max(hi - lo, 1) / 4, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 5, 10].map(m => m * mag).find(m => m >= raw);
+  lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; if (hi === lo) hi += st;
+  const x = i => L + i * (W - L - R) / (X.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Growth of 100 rupees in each paper book and the Nifty 500");
+  const add = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
+  for (let v = lo; v <= hi + st / 1e6; v += st) { add("line", {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)"}); add("text", {x: L - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--muted)"}, +v.toFixed(st < 1 ? 1 : 0)); }
+  const n = Math.min(X.length - 1, W < 500 ? 2 : 5), short = s => new Date(s + "T00:00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short"});
+  for (let k = 0; k <= n; k++) { const i = Math.round(k * (X.length - 1) / n); add("text", {x: x(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === n ? "end" : "middle", "font-size": 12, fill: "var(--muted)"}, short(X[i])); }
+  [...series].reverse().forEach(s => { let d = "", up = true; s.v.forEach((v, i) => { if (v == null) { up = true; return; } d += (up ? "M" : "L") + x(i).toFixed(1) + " " + y(v).toFixed(1); up = false; });
+    add("path", {d, fill: "none", stroke: s.color, "stroke-width": s.dash ? 1.5 : 2, "stroke-linejoin": "round", "stroke-linecap": "round", ...(s.dash ? {"stroke-dasharray": s.dash} : {})}); });
+  const hair = add("line", {y1: T, y2: H - B, stroke: "var(--muted)", visibility: "hidden"}), tip = el("div"); tip.id = "tip"; box.append(svg, tip);
+  svg.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(X.length - 1, Math.round(((e.clientX - r.left) * W / r.width - L) / (W - L - R) * (X.length - 1))));
+    hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("visibility", "visible"); tip.replaceChildren(el("div", day(X[i]), "muted"));
+    series.forEach(s => { if (s.v[i] == null) return; const q = el("div"), k = el("span", null, "key"); k.style.background = s.color; q.append(k, el("b", s.v[i].toFixed(1)), el("span", s.name, "muted")); tip.append(q); });
+    tip.style.display = "block"; const px = x(i) * r.width / W; tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 12 : px + 12) + "px"; tip.style.top = "12px"; };
+  svg.onpointerleave = () => { hair.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+}
+draw(); addEventListener("resize", draw);
+table($("curve"), [["Date", r => day(r.d)], ...series.map((s, k) => [s.name, r => s.v[r.i] == null ? "–" : s.v[r.i].toFixed(1), 1])], X.map((d, i) => ({d, i})).reverse(), "No sessions yet.");
+// plan, merged across books
+const orders = {};
+Object.entries((D.plan || {}).books || {}).forEach(([id, v]) => [["Sell", v.sell], ["Buy", v.buy]].forEach(([side, list]) => list.forEach(o => { const k = side + o.symbol; (orders[k] = orders[k] || {side, ...o, ids: []}).ids.push(id); })));
+$("planh").textContent = D.plan.for ? `Orders planned for ${day(D.plan.for)}` : "Next orders";
+table($("plan"), [["", r => r.side], ["Stock", r => r.symbol], ["Last close", r => num(r.close), 1], ["Buy only if it opens between", r => r.zone_low ? num(r.zone_low) + " and " + num(r.zone_high) : "", 1], ["Stop", r => r.stop ? num(r.stop) : "", 1], ["Target", r => r.target ? num(r.target) : "", 1],
+  ["Why", r => r.reason || "First retest"], ["Books", r => r.ids.join(", ")]], Object.values(orders), "No orders planned.");
+live.forEach(p => { const o = el("option", p.label); o.value = p.id; $("pick").append(o); });
+const holdings = () => table($("hold"), [["Stock", r => r.symbol], ["Sector", r => r.sector], ["Bought", r => day(r.entry_date)], ["Shares", r => num(r.qty), 1], ["Price paid", r => num(r.entry), 1], ["Last close", r => num(r.last), 1],
+  ["Value", r => inr(r.value), 1], ["Gain", r => pct(r.gain), 1, r => tone(r.gain)], ["Target", r => num(r.target) + (r.activated ? " reached" : ""), 1], ["Sells on weekly close below", r => num(r.sells_below), 1], ["Above that", r => pct(r.gap), 1], ["Next open", r => ({full: "Sell all", partial: "Sell a quarter"})[r.queue] || "Hold"]], (P.find(p => p.id === $("pick").value) || {holdings: []}).holdings, "Nothing held yet.");
+$("pick").onchange = holdings; holdings();
+const secs = [...new Set(live.flatMap(p => p.sectors.map(x => x.sector)))], share = (p, s) => (p.sectors.find(x => x.sector === s) || {share: 0}).share, most = s => Math.max(...live.map(p => share(p, s)));
+table($("sectors"), [["Sector", s => s], ...live.map(p => [p.label, s => (share(p, s) * 100).toFixed(1) + "%", 1])], secs.sort((a, b) => most(b) - most(a)), "Nothing held yet.");
+table($("trades"), [["Date", r => day(r.date)], ["", r => r.side === "BUY" ? "Buy" : "Sell"], ["Stock", r => r.symbol], ["Shares", r => num(r.qty), 1], ["Price", r => num(r.price), 1], ["Result", r => r.side === "SELL" ? pct(r.pnl_pct) : "", 1, r => tone(r.pnl_pct)], ["Why", r => r.reason], ["Book", r => r.book + (r.late ? " (late)" : "")]], D.trades, "No trades yet.");
+table($("skips"), [["Date", r => day(r.date)], ["Stock", r => r.symbol], ["Why", r => r.reason], ["Book", r => r.book]], D.skips, "None yet.");
+$("waitn").textContent = `Show ${D.waiting.length} plans`;
+table($("waiting"), [["Stock", r => r.symbol], ["Breakout week ended", r => day(r.breakout)], ["Zone", r => num(r.zone_low) + " to " + num(r.zone_high), 1], ["Stop", r => num(r.stop), 1], ["Target", r => num(r.target), 1]], D.waiting, "No plans waiting.");
+const failed = D.gates.filter(g => g.status !== "PASS").length;
+$("gatenote").textContent = failed ? `Not yet. ${failed} of ${D.gates.length} checks on the backtest did not pass. Paper trading is the real test.` : "The backtest checks passed. Paper trading is the real test.";
+table($("gates"), [["Check", g => g.gate], ["Needed", g => g.limit], ["Result for book " + D.default, g => g.result], ["Status", g => g.status, 0, g => g.status === "PASS" ? "up" : "down"]], D.gates, "Not run yet.");
+const g6 = Object.keys(live[0].gate6);
+table($("gate6"), [["Book", p => p.label], ...g6.map(k => [k[0].toUpperCase() + k.slice(1), p => p.gate6[k] ? "Yes" : "Not yet"]), ["Sessions", p => p.sessions, 1], ["Closed trades", p => p.closed, 1]], live, "None yet.");
+// agents: the state comes from docs/agents.json, which each run writes when it starts and when it ends
+const AGENTS = [
+  {id: "morning", name: "Morning agent", job: "Checks opening prices on Groww", days: [1, 2, 3, 4, 5], at: [9, 34],
+   badge: '<circle cx="98" cy="22" r="8" fill="#f2a600"/><g stroke="#f2a600" stroke-width="2.5" stroke-linecap="round"><path d="M98 8v-3M98 39v-3M84 22h-3M115 22h-3M88 12l-2-2M108 12l2-2M88 32l-2 2M108 32l2 2"/></g>'},
+  {id: "evening", name: "Evening agent", job: "Finds breakouts, books paper trades, checks stops", days: [1, 2, 3, 4, 5], at: [18, 47],
+   badge: '<path d="M104 32a13 13 0 1 1-8-23 10.5 10.5 0 0 0 8 23z" fill="#7a8cf0"/><circle cx="110" cy="13" r="1.8" fill="#7a8cf0"/><circle cx="114" cy="24" r="1.3" fill="#7a8cf0"/>'},
+  {id: "weekly", name: "Weekly report agent", job: "Writes Saturday's report", days: [6], at: [10, 37],
+   badge: '<rect x="86" y="8" width="26" height="30" rx="4" fill="var(--surface)" stroke="#257de0" stroke-width="2.5"/><path d="M93 31v-7M99 31V17M105 31v-10" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>'},
+  {id: "auditor", name: "Audit agent", job: "Replays the ledger and looks for errors", date: 2, at: [11, 23],
+   badge: '<circle cx="97" cy="20" r="11" fill="none" stroke="#00a888" stroke-width="3.5"/><path d="M105 28l9 9" stroke="#00a888" stroke-width="4" stroke-linecap="round"/><path d="M92 20l4 4 7-8" stroke="#00a888" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id: "improver", name: "Improvement agent", job: D.unlocked ? "Reviews results and proposes changes" : "Health checks only until the paper gate is passed", date: 3, at: [11, 43],
+   badge: '<path d="M99 7a11 11 0 0 0-6 20c1.500 1.200 2 2.500 2 4h8c0-1.500.5-2.800 2-4a11 11 0 0 0-6-20z" fill="#f2a600"/><path d="M95.500 34.500h7M96.500 38h5" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/>'}];
+const BOT = badge => `<svg viewBox="0 0 120 120" aria-hidden="true">${badge}<g class="bot"><path d="M60 26V15" stroke="var(--c)" stroke-width="3"/><circle class="bulb" cx="60" cy="12" r="5" fill="var(--c)"/>
+<rect x="30" y="26" width="60" height="42" rx="13" fill="var(--c)"/><rect x="24" y="39" width="6" height="15" rx="3" fill="var(--c)"/><rect x="90" y="39" width="6" height="15" rx="3" fill="var(--c)"/><rect x="37" y="33" width="46" height="28" rx="9" fill="#10151c"/>
+<g class="open" fill="#fff"><circle cx="49" cy="45" r="4.500"/><circle cx="71" cy="45" r="4.500"/></g><path class="open" d="M54 53q6 4.500 12 0" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+<path class="shut" d="M44 46q5 4 10 0M66 46q5 4 10 0M56 54h8" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+<rect x="38" y="72" width="44" height="30" rx="9" fill="var(--c)"/><rect class="armL" x="25" y="75" width="10" height="24" rx="5" fill="var(--c)"/><rect class="armR" x="85" y="75" width="10" height="24" rx="5" fill="var(--c)"/></g>
+<rect x="30" y="92" width="60" height="22" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="2.500"/><path class="screen" d="M38 107l9-6 8 4 9-7 9 3 9-5" stroke="var(--c)" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="zz" fill="var(--muted)" font-weight="700" font-family="system-ui,sans-serif"><text x="8" y="34" font-size="13">z</text><text x="17" y="23" font-size="10">z</text></g></svg>`;
+const STALE = 60 * 60e3, IST = 330 * 60e3; // a run that has not reported an end after an hour did not finish
+const when = ms => new Date(ms).toLocaleString("en-IN", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata"});
+function nextRun(a, now) {
+  for (let k = 0; k < 40; k++) {
+    const d = new Date(now + IST + k * 864e5), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), ...a.at) - IST;
+    if (t > now && (a.days ? a.days.includes(d.getUTCDay()) : d.getUTCDate() === a.date)) return t;
+  }
+}
+function agentCards(status) {
+  const now = Date.now();
+  $("agents").replaceChildren(...AGENTS.map(a => {
+    const s = status && status[a.id], began = s && Date.parse(s.started), late = s && s.state === "working" && now - began > STALE, on = s && s.state === "working" && !late;
+    const c = el("div", null, "card agent " + (on ? "working" : status ? "off" : ""));
+    c.innerHTML = BOT(a.badge);
+    const st = el("div", null, "state"); st.append(el("i"), el("span", on ? "Working" : status ? "Not working" : "Status unavailable"));
+    c.append(el("h3", a.name), st, el("p", a.job, "muted"));
+    if (late) c.append(el("p", `Did not finish. Started ${when(began)}`, "warn"));
+    else if (on) c.append(el("p", `Started ${when(began)}`, "muted"));
+    else if (s && s.state === "failed") c.append(el("p", `Last run failed, ${when(Date.parse(s.finished))}`, "warn"));
+    else if (s) c.append(el("p", `Last run finished ${when(Date.parse(s.finished))}`, "muted"));
+    else if (status) c.append(el("p", "Not run yet", "muted"));
+    if (!on) c.append(el("p", `Next run ${when(nextRun(a, now))}`, "muted"));
+    return c;
+  }));
+}
+let seen = null;
+async function agentStatus() {
+  // GitHub's API shows a push at once; the copy next to this page can lag by several minutes
+  for (const [u, o] of [["https://api.github.com/repos/ashueie-ux/ritu-paper-trader/contents/docs/agents.json?ref=main", {headers: {Accept: "application/vnd.github.raw+json"}}], ["agents.json?t=" + Date.now(), {cache: "no-store"}]]) {
+    try { const r = await fetch(u, o); if (r.ok) { seen = await r.json(); break; } } catch (e) { /* try the next copy */ }
+  }
+  agentCards(seen);
+}
+agentCards(null); agentStatus(); setInterval(() => { if (!document.hidden) agentStatus(); }, 90e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) agentStatus(); });
+</script>
+</body>
+</html>

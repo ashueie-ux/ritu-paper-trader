@@ -1,0 +1,8 @@
+{
+  "daily_move_alarm": 0.12,
+  "retire_drawdown": 0.31,
+  "warn_drawdown": [0.10, 0.15],
+  "warn_sector": 0.25,
+  "warn_open_risk": 0.06,
+  "gate6": {"sessions": 63, "trades": 30}
+}

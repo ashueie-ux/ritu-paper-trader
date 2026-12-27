@@ -1,0 +1,4 @@
+date,action,id,why
+2026-12-27,started,A,Control. The frozen study's rules without a volume filter
+2026-12-27,started,B,Default. Better return and smaller worst fall than A in both halves of the backtest
+2026-12-27,started,C,Comparison. B plus the owner's 200-day rule

@@ -1,0 +1,49 @@
+{
+ "as_of": "2026-12-24",
+ "for": "2026-12-28",
+ "waiting": 87,
+ "books": {
+  "A": {
+   "sell": [],
+   "buy": [
+    {
+     "symbol": "COFORGE",
+     "zone_low": 2108.0,
+     "zone_high": 2185.6,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "close": 2180.0,
+     "qty": 11
+    }
+   ]
+  },
+  "B": {
+   "sell": [],
+   "buy": [
+    {
+     "symbol": "COFORGE",
+     "zone_low": 2108.0,
+     "zone_high": 2185.6,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "close": 2180.0,
+     "qty": 11
+    }
+   ]
+  },
+  "C": {
+   "sell": [],
+   "buy": [
+    {
+     "symbol": "COFORGE",
+     "zone_low": 2108.0,
+     "zone_high": 2185.6,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "close": 2180.0,
+     "qty": 11
+    }
+   ]
+  }
+ }
+}

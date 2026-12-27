@@ -1,0 +1,892 @@
+{
+ "note": "Plans waiting after the close of 24 December 2026, found by running the frozen rules over the full price history from 2012. The ledger starts from here.",
+ "final_week": 1407,
+ "plans": [
+  {
+   "id": "LUPIN:1278",
+   "symbol": "LUPIN",
+   "breakout": "2024-07-05",
+   "zone_low": 1632.35,
+   "zone_high": 1728.0,
+   "stop": 1493.3,
+   "target": 2571.75,
+   "applied": []
+  },
+  {
+   "id": "SILGO:1337",
+   "symbol": "SILGO",
+   "breakout": "2025-08-22",
+   "zone_low": 54.77,
+   "zone_high": 57.3,
+   "stop": 42.04,
+   "target": 89.94999999999999,
+   "applied": []
+  },
+  {
+   "id": "BHEL:1372",
+   "symbol": "BHEL",
+   "breakout": "2026-04-24",
+   "zone_low": 325.9,
+   "zone_high": 335.35,
+   "stop": 239.17,
+   "target": 465.58000000000004,
+   "applied": []
+  },
+  {
+   "id": "POLYCAB:1374",
+   "symbol": "POLYCAB",
+   "breakout": "2026-05-08",
+   "zone_low": 8610.5,
+   "zone_high": 8722.0,
+   "stop": 6663.0,
+   "target": 11908.5,
+   "applied": []
+  },
+  {
+   "id": "ACUTAAS:1376",
+   "symbol": "ACUTAAS",
+   "breakout": "2026-05-22",
+   "zone_low": 2745.0,
+   "zone_high": 2849.9,
+   "stop": 1570.0,
+   "target": 4640.8,
+   "applied": []
+  },
+  {
+   "id": "APOLLO:1376",
+   "symbol": "APOLLO",
+   "breakout": "2026-05-22",
+   "zone_low": 343.9,
+   "zone_high": 354.7,
+   "stop": 179.5,
+   "target": 576.0899999999999,
+   "applied": []
+  },
+  {
+   "id": "ARVIND:1376",
+   "symbol": "ARVIND",
+   "breakout": "2026-05-22",
+   "zone_low": 435.0,
+   "zone_high": 459.65,
+   "stop": 286.0,
+   "target": 644.5,
+   "applied": []
+  },
+  {
+   "id": "RADICO:1380",
+   "symbol": "RADICO",
+   "breakout": "2026-06-19",
+   "zone_low": 3561.1,
+   "zone_high": 3679.0,
+   "stop": 2500.0,
+   "target": 4858.0,
+   "applied": []
+  },
+  {
+   "id": "ANANDRATHI:1381",
+   "symbol": "ANANDRATHI",
+   "breakout": "2026-06-25",
+   "zone_low": 1867.5,
+   "zone_high": 1887.0,
+   "stop": 1451.5,
+   "target": 2764.0,
+   "applied": []
+  },
+  {
+   "id": "SHRIPISTON:1381",
+   "symbol": "SHRIPISTON",
+   "breakout": "2026-06-25",
+   "zone_low": 3739.7,
+   "zone_high": 3860.0,
+   "stop": 2780.7,
+   "target": 5418.8,
+   "applied": []
+  },
+  {
+   "id": "NYKAA:1382",
+   "symbol": "NYKAA",
+   "breakout": "2026-07-03",
+   "zone_low": 302.0,
+   "zone_high": 309.75,
+   "stop": 232.05,
+   "target": 421.88,
+   "applied": []
+  },
+  {
+   "id": "IRISDOREME:1386",
+   "symbol": "IRISDOREME",
+   "breakout": "2026-07-31",
+   "zone_low": 47.83,
+   "zone_high": 48.9,
+   "stop": 26.35,
+   "target": 71.44999999999999,
+   "applied": []
+  },
+  {
+   "id": "GLAND:1387",
+   "symbol": "GLAND",
+   "breakout": "2026-08-07",
+   "zone_low": 2502.9,
+   "zone_high": 2586.0,
+   "stop": 1591.6,
+   "target": 3598.4,
+   "applied": []
+  },
+  {
+   "id": "MARINE:1387",
+   "symbol": "MARINE",
+   "breakout": "2026-08-07",
+   "zone_low": 304.0,
+   "zone_high": 333.0,
+   "stop": 150.86,
+   "target": 515.14,
+   "applied": []
+  },
+  {
+   "id": "SANSERA:1387",
+   "symbol": "SANSERA",
+   "breakout": "2026-08-07",
+   "zone_low": 3259.5,
+   "zone_high": 3457.5,
+   "stop": 2025.0,
+   "target": 5698.7,
+   "applied": []
+  },
+  {
+   "id": "SKYGOLD:1387",
+   "symbol": "SKYGOLD",
+   "breakout": "2026-08-07",
+   "zone_low": 660.65,
+   "zone_high": 689.9,
+   "stop": 310.8,
+   "target": 1133.75,
+   "applied": []
+  },
+  {
+   "id": "VARROC:1387",
+   "symbol": "VARROC",
+   "breakout": "2026-08-07",
+   "zone_low": 664.9,
+   "zone_high": 694.7,
+   "stop": 462.0,
+   "target": 927.4000000000001,
+   "applied": []
+  },
+  {
+   "id": "TFCILTD:1389",
+   "symbol": "TFCILTD",
+   "breakout": "2026-08-21",
+   "zone_low": 117.99,
+   "zone_high": 119.5,
+   "stop": 64.1,
+   "target": 188.0,
+   "applied": []
+  },
+  {
+   "id": "BHAGERIA:1391",
+   "symbol": "BHAGERIA",
+   "breakout": "2026-09-04",
+   "zone_low": 274.8,
+   "zone_high": 287.4,
+   "stop": 148.51,
+   "target": 447.28999999999996,
+   "applied": []
+  },
+  {
+   "id": "WHEELS:1392",
+   "symbol": "WHEELS",
+   "breakout": "2026-09-11",
+   "zone_low": 1700.0,
+   "zone_high": 1808.0,
+   "stop": 1028.25,
+   "target": 2910.15,
+   "applied": []
+  },
+  {
+   "id": "NRL:1393",
+   "symbol": "NRL",
+   "breakout": "2026-09-18",
+   "zone_low": 136.33,
+   "zone_high": 143.4,
+   "stop": 50.8,
+   "target": 241.70000000000002,
+   "applied": []
+  },
+  {
+   "id": "CUPID:1395",
+   "symbol": "CUPID",
+   "breakout": "2026-10-01",
+   "zone_low": 293.88,
+   "zone_high": 299.0,
+   "stop": 111.71,
+   "target": 556.18,
+   "applied": []
+  },
+  {
+   "id": "DIVISLAB:1399",
+   "symbol": "DIVISLAB",
+   "breakout": "2026-10-30",
+   "zone_low": 9619.5,
+   "zone_high": 9740.0,
+   "stop": 6530.5,
+   "target": 13832.5,
+   "applied": []
+  },
+  {
+   "id": "KRISHANA:1399",
+   "symbol": "KRISHANA",
+   "breakout": "2026-10-30",
+   "zone_low": 209.88,
+   "zone_high": 216.0,
+   "stop": 126.25,
+   "target": 341.14,
+   "applied": []
+  },
+  {
+   "id": "LAURUSLABS:1399",
+   "symbol": "LAURUSLABS",
+   "breakout": "2026-10-30",
+   "zone_low": 2060.1,
+   "zone_high": 2089.0,
+   "stop": 1342.9,
+   "target": 3260.05,
+   "applied": []
+  },
+  {
+   "id": "MBAPL:1399",
+   "symbol": "MBAPL",
+   "breakout": "2026-10-30",
+   "zone_low": 171.0,
+   "zone_high": 174.94,
+   "stop": 106.41,
+   "target": 273.32,
+   "applied": []
+  },
+  {
+   "id": "SONACOMS:1399",
+   "symbol": "SONACOMS",
+   "breakout": "2026-10-30",
+   "zone_low": 817.6,
+   "zone_high": 844.0,
+   "stop": 591.6,
+   "target": 1250.3,
+   "applied": []
+  },
+  {
+   "id": "ANANDRATHI:1400",
+   "symbol": "ANANDRATHI",
+   "breakout": "2026-11-08",
+   "zone_low": 2252.0,
+   "zone_high": 2290.0,
+   "stop": 1848.0,
+   "target": 3226.15,
+   "applied": []
+  },
+  {
+   "id": "AUROPHARMA:1400",
+   "symbol": "AUROPHARMA",
+   "breakout": "2026-11-08",
+   "zone_low": 1712.0,
+   "zone_high": 1740.0,
+   "stop": 1476.5,
+   "target": 2374.0,
+   "applied": []
+  },
+  {
+   "id": "EMCURE:1400",
+   "symbol": "EMCURE",
+   "breakout": "2026-11-08",
+   "zone_low": 2003.8,
+   "zone_high": 2100.7,
+   "stop": 1716.0,
+   "target": 2894.8999999999996,
+   "applied": []
+  },
+  {
+   "id": "ICICIBANK:1400",
+   "symbol": "ICICIBANK",
+   "breakout": "2026-11-08",
+   "zone_low": 1477.1,
+   "zone_high": 1500.0,
+   "stop": 1291.0,
+   "target": 1812.4,
+   "applied": []
+  },
+  {
+   "id": "MARICO:1400",
+   "symbol": "MARICO",
+   "breakout": "2026-11-08",
+   "zone_low": 870.65,
+   "zone_high": 889.1,
+   "stop": 756.85,
+   "target": 1072.4,
+   "applied": []
+  },
+  {
+   "id": "MOTILALOFS:1400",
+   "symbol": "MOTILALOFS",
+   "breakout": "2026-11-08",
+   "zone_low": 1041.0,
+   "zone_high": 1097.1,
+   "stop": 835.1,
+   "target": 1579.2999999999997,
+   "applied": []
+  },
+  {
+   "id": "NAVINFLUOR:1400",
+   "symbol": "NAVINFLUOR",
+   "breakout": "2026-11-08",
+   "zone_low": 8557.5,
+   "zone_high": 8949.5,
+   "stop": 7289.0,
+   "target": 12459.0,
+   "applied": []
+  },
+  {
+   "id": "PANACHE:1400",
+   "symbol": "PANACHE",
+   "breakout": "2026-11-08",
+   "zone_low": 669.55,
+   "zone_high": 682.9,
+   "stop": 383.5,
+   "target": 1128.1,
+   "applied": []
+  },
+  {
+   "id": "SHYAMMETL:1400",
+   "symbol": "SHYAMMETL",
+   "breakout": "2026-11-08",
+   "zone_low": 1200.2,
+   "zone_high": 1240.5,
+   "stop": 916.1,
+   "target": 1735.0,
+   "applied": []
+  },
+  {
+   "id": "ASAHIINDIA:1401",
+   "symbol": "ASAHIINDIA",
+   "breakout": "2026-11-13",
+   "zone_low": 1031.0,
+   "zone_high": 1074.0,
+   "stop": 830.2,
+   "target": 1372.9,
+   "applied": []
+  },
+  {
+   "id": "GLAND:1401",
+   "symbol": "GLAND",
+   "breakout": "2026-11-13",
+   "zone_low": 3132.8,
+   "zone_high": 3208.6,
+   "stop": 2299.2,
+   "target": 4843.6,
+   "applied": []
+  },
+  {
+   "id": "PAYTM:1401",
+   "symbol": "PAYTM",
+   "breakout": "2026-11-13",
+   "zone_low": 1849.9,
+   "zone_high": 1855.5,
+   "stop": 1116.4,
+   "target": 2780.4,
+   "applied": []
+  },
+  {
+   "id": "PNB:1401",
+   "symbol": "PNB",
+   "breakout": "2026-11-13",
+   "zone_low": 132.3,
+   "zone_high": 135.15,
+   "stop": 100.45,
+   "target": 171.8,
+   "applied": []
+  },
+  {
+   "id": "ABDL:1402",
+   "symbol": "ABDL",
+   "breakout": "2026-11-20",
+   "zone_low": 757.7,
+   "zone_high": 768.0,
+   "stop": 580.0,
+   "target": 1153.9,
+   "applied": []
+  },
+  {
+   "id": "FINEORG:1403",
+   "symbol": "FINEORG",
+   "breakout": "2026-11-27",
+   "zone_low": 5410.5,
+   "zone_high": 5666.0,
+   "stop": 4692.0,
+   "target": 7476.0,
+   "applied": []
+  },
+  {
+   "id": "GLENMARK:1403",
+   "symbol": "GLENMARK",
+   "breakout": "2026-11-27",
+   "zone_low": 2640.0,
+   "zone_high": 2714.0,
+   "stop": 2101.6,
+   "target": 3602.9,
+   "applied": []
+  },
+  {
+   "id": "MCX:1403",
+   "symbol": "MCX",
+   "breakout": "2026-11-27",
+   "zone_low": 3772.6,
+   "zone_high": 3774.0,
+   "stop": 2565.5,
+   "target": 5617.0,
+   "applied": []
+  },
+  {
+   "id": "OLIL:1403",
+   "symbol": "OLIL",
+   "breakout": "2026-11-27",
+   "zone_low": 362.95,
+   "zone_high": 376.45,
+   "stop": 254.7,
+   "target": 570.46,
+   "applied": []
+  },
+  {
+   "id": "SCPL:1403",
+   "symbol": "SCPL",
+   "breakout": "2026-11-27",
+   "zone_low": 685.0,
+   "zone_high": 697.0,
+   "stop": 454.4,
+   "target": 1203.97,
+   "applied": []
+  },
+  {
+   "id": "AARTIPHARM:1404",
+   "symbol": "AARTIPHARM",
+   "breakout": "2026-12-04",
+   "zone_low": 990.7,
+   "zone_high": 1047.25,
+   "stop": 650.8,
+   "target": 1509.5,
+   "applied": []
+  },
+  {
+   "id": "ACUTAAS:1404",
+   "symbol": "ACUTAAS",
+   "breakout": "2026-12-04",
+   "zone_low": 4075.0,
+   "zone_high": 4134.0,
+   "stop": 3025.0,
+   "target": 6698.0,
+   "applied": []
+  },
+  {
+   "id": "AETHER:1404",
+   "symbol": "AETHER",
+   "breakout": "2026-12-04",
+   "zone_low": 1748.1,
+   "zone_high": 1814.1,
+   "stop": 1376.0,
+   "target": 2827.75,
+   "applied": []
+  },
+  {
+   "id": "AKUMS:1404",
+   "symbol": "AKUMS",
+   "breakout": "2026-12-04",
+   "zone_low": 819.55,
+   "zone_high": 838.8,
+   "stop": 653.6,
+   "target": 1268.3,
+   "applied": []
+  },
+  {
+   "id": "BOSCHLTD:1404",
+   "symbol": "BOSCHLTD",
+   "breakout": "2026-12-04",
+   "zone_low": 2540.0,
+   "zone_high": 2623.75,
+   "stop": 1985.25,
+   "target": 3817.0,
+   "applied": []
+  },
+  {
+   "id": "DIVISLAB:1404",
+   "symbol": "DIVISLAB",
+   "breakout": "2026-12-04",
+   "zone_low": 11442.0,
+   "zone_high": 11824.0,
+   "stop": 7177.0,
+   "target": 18000.5,
+   "applied": []
+  },
+  {
+   "id": "FLUOROCHEM:1404",
+   "symbol": "FLUOROCHEM",
+   "breakout": "2026-12-04",
+   "zone_low": 4932.7,
+   "zone_high": 5018.9,
+   "stop": 4086.7,
+   "target": 7121.199999999999,
+   "applied": []
+  },
+  {
+   "id": "HAL:1404",
+   "symbol": "HAL",
+   "breakout": "2026-12-04",
+   "zone_low": 5127.7,
+   "zone_high": 5165.0,
+   "stop": 4461.0,
+   "target": 6850.9,
+   "applied": []
+  },
+  {
+   "id": "HEGAM:1404",
+   "symbol": "HEGAM",
+   "breakout": "2026-12-04",
+   "zone_low": 293.36,
+   "zone_high": 317.4,
+   "stop": 191.71,
+   "target": 466.7099999999999,
+   "applied": []
+  },
+  {
+   "id": "ICIL:1404",
+   "symbol": "ICIL",
+   "breakout": "2026-12-04",
+   "zone_low": 591.6,
+   "zone_high": 597.7,
+   "stop": 371.3,
+   "target": 978.5000000000001,
+   "applied": []
+  },
+  {
+   "id": "KRISHNADEF:1404",
+   "symbol": "KRISHNADEF",
+   "breakout": "2026-12-04",
+   "zone_low": 1366.0,
+   "zone_high": 1400.0,
+   "stop": 965.3,
+   "target": 2135.0,
+   "applied": []
+  },
+  {
+   "id": "MANAKSTEEL:1404",
+   "symbol": "MANAKSTEEL",
+   "breakout": "2026-12-04",
+   "zone_low": 127.33,
+   "zone_high": 132.3,
+   "stop": 65.11,
+   "target": 219.49,
+   "applied": []
+  },
+  {
+   "id": "NINSYS:1404",
+   "symbol": "NINSYS",
+   "breakout": "2026-12-04",
+   "zone_low": 1005.15,
+   "zone_high": 1008.0,
+   "stop": 683.15,
+   "target": 1734.95,
+   "applied": []
+  },
+  {
+   "id": "SANSERA:1404",
+   "symbol": "SANSERA",
+   "breakout": "2026-12-04",
+   "zone_low": 4798.4,
+   "zone_high": 4849.9,
+   "stop": 3100.9,
+   "target": 8102.199999999999,
+   "applied": []
+  },
+  {
+   "id": "SONACOMS:1404",
+   "symbol": "SONACOMS",
+   "breakout": "2026-12-04",
+   "zone_low": 919.0,
+   "zone_high": 934.9,
+   "stop": 701.15,
+   "target": 1432.1,
+   "applied": []
+  },
+  {
+   "id": "STYLEBAAZA:1404",
+   "symbol": "STYLEBAAZA",
+   "breakout": "2026-12-04",
+   "zone_low": 500.15,
+   "zone_high": 545.0,
+   "stop": 262.65,
+   "target": 860.05,
+   "applied": []
+  },
+  {
+   "id": "CRAFTSMAN:1405",
+   "symbol": "CRAFTSMAN",
+   "breakout": "2026-12-11",
+   "zone_low": 12192.0,
+   "zone_high": 12559.0,
+   "stop": 9131.0,
+   "target": 18666.5,
+   "applied": []
+  },
+  {
+   "id": "ETERNAL:1405",
+   "symbol": "ETERNAL",
+   "breakout": "2026-12-11",
+   "zone_low": 371.45,
+   "zone_high": 382.0,
+   "stop": 281.45,
+   "target": 551.4,
+   "applied": []
+  },
+  {
+   "id": "GLOBAL:1405",
+   "symbol": "GLOBAL",
+   "breakout": "2026-12-11",
+   "zone_low": 145.09,
+   "zone_high": 151.09,
+   "stop": 81.6,
+   "target": 228.82,
+   "applied": []
+  },
+  {
+   "id": "NELCAST:1405",
+   "symbol": "NELCAST",
+   "breakout": "2026-12-11",
+   "zone_low": 168.98,
+   "zone_high": 180.9,
+   "stop": 102.32,
+   "target": 275.82,
+   "applied": []
+  },
+  {
+   "id": "PRIVISCL:1405",
+   "symbol": "PRIVISCL",
+   "breakout": "2026-12-11",
+   "zone_low": 3667.0,
+   "zone_high": 3785.3,
+   "stop": 3154.0,
+   "target": 4999.8,
+   "applied": []
+  },
+  {
+   "id": "SBC:1405",
+   "symbol": "SBC",
+   "breakout": "2026-12-11",
+   "zone_low": 71.06,
+   "zone_high": 73.5,
+   "stop": 33.56,
+   "target": 122.73,
+   "applied": []
+  },
+  {
+   "id": "BLSE:1406",
+   "symbol": "BLSE",
+   "breakout": "2026-12-18",
+   "zone_low": 162.28,
+   "zone_high": 169.9,
+   "stop": 136.8,
+   "target": 277.65000000000003,
+   "applied": []
+  },
+  {
+   "id": "CENTUM:1406",
+   "symbol": "CENTUM",
+   "breakout": "2026-12-18",
+   "zone_low": 4802.3,
+   "zone_high": 4999.5,
+   "stop": 3255.1,
+   "target": 7954.8,
+   "applied": []
+  },
+  {
+   "id": "DATAPATTNS:1406",
+   "symbol": "DATAPATTNS",
+   "breakout": "2026-12-18",
+   "zone_low": 4829.9,
+   "zone_high": 5000.0,
+   "stop": 3602.0,
+   "target": 7869.0,
+   "applied": []
+  },
+  {
+   "id": "GLENMARK:1406",
+   "symbol": "GLENMARK",
+   "breakout": "2026-12-18",
+   "zone_low": 3025.0,
+   "zone_high": 3080.7,
+   "stop": 2101.6,
+   "target": 4319.4,
+   "applied": []
+  },
+  {
+   "id": "INOXINDIA:1406",
+   "symbol": "INOXINDIA",
+   "breakout": "2026-12-18",
+   "zone_low": 2339.0,
+   "zone_high": 2396.9,
+   "stop": 1806.0,
+   "target": 3725.6000000000004,
+   "applied": []
+  },
+  {
+   "id": "MINDACORP:1406",
+   "symbol": "MINDACORP",
+   "breakout": "2026-12-18",
+   "zone_low": 721.65,
+   "zone_high": 769.0,
+   "stop": 580.0,
+   "target": 1069.5,
+   "applied": []
+  },
+  {
+   "id": "SCPL:1406",
+   "symbol": "SCPL",
+   "breakout": "2026-12-18",
+   "zone_low": 740.9,
+   "zone_high": 770.0,
+   "stop": 536.0,
+   "target": 1266.65,
+   "applied": []
+  },
+  {
+   "id": "SHAILY:1406",
+   "symbol": "SHAILY",
+   "breakout": "2026-12-18",
+   "zone_low": 3365.0,
+   "zone_high": 3615.2,
+   "stop": 2712.1,
+   "target": 5459.5,
+   "applied": []
+  },
+  {
+   "id": "SUNPHARMA:1406",
+   "symbol": "SUNPHARMA",
+   "breakout": "2026-12-18",
+   "zone_low": 1990.5,
+   "zone_high": 2046.9,
+   "stop": 1719.1,
+   "target": 2510.1000000000004,
+   "applied": []
+  },
+  {
+   "id": "ZYDUSLIFE:1406",
+   "symbol": "ZYDUSLIFE",
+   "breakout": "2026-12-18",
+   "zone_low": 1250.0,
+   "zone_high": 1266.6,
+   "stop": 1086.0,
+   "target": 1697.6999999999998,
+   "applied": []
+  },
+  {
+   "id": "ACUTAAS:1407",
+   "symbol": "ACUTAAS",
+   "breakout": "2026-12-24",
+   "zone_low": 4265.4,
+   "zone_high": 4382.3,
+   "stop": 3031.1,
+   "target": 7194.6,
+   "applied": []
+  },
+  {
+   "id": "AEGISLOG:1407",
+   "symbol": "AEGISLOG",
+   "breakout": "2026-12-24",
+   "zone_low": 1422.0,
+   "zone_high": 1528.7,
+   "stop": 1080.2,
+   "target": 2481.3,
+   "applied": []
+  },
+  {
+   "id": "APLLTD:1407",
+   "symbol": "APLLTD",
+   "breakout": "2026-12-24",
+   "zone_low": 1121.0,
+   "zone_high": 1132.8,
+   "stop": 748.25,
+   "target": 1629.8,
+   "applied": []
+  },
+  {
+   "id": "ENGINERSIN:1407",
+   "symbol": "ENGINERSIN",
+   "breakout": "2026-12-24",
+   "zone_low": 312.45,
+   "zone_high": 323.65,
+   "stop": 235.34,
+   "target": 483.74999999999994,
+   "applied": []
+  },
+  {
+   "id": "FINEORG:1407",
+   "symbol": "FINEORG",
+   "breakout": "2026-12-24",
+   "zone_low": 6622.0,
+   "zone_high": 6727.0,
+   "stop": 4802.0,
+   "target": 9598.0,
+   "applied": []
+  },
+  {
+   "id": "FORCEMOT:1407",
+   "symbol": "FORCEMOT",
+   "breakout": "2026-12-24",
+   "zone_low": 24475.0,
+   "zone_high": 26450.0,
+   "stop": 16184.0,
+   "target": 36716.0,
+   "applied": []
+  },
+  {
+   "id": "LAURUSLABS:1407",
+   "symbol": "LAURUSLABS",
+   "breakout": "2026-12-24",
+   "zone_low": 2738.0,
+   "zone_high": 2846.0,
+   "stop": 1769.4,
+   "target": 4774.05,
+   "applied": []
+  },
+  {
+   "id": "LUMAXTECH:1407",
+   "symbol": "LUMAXTECH",
+   "breakout": "2026-12-24",
+   "zone_low": 2339.3,
+   "zone_high": 2537.8,
+   "stop": 1711.3,
+   "target": 3854.4000000000005,
+   "applied": []
+  },
+  {
+   "id": "ZIMLAB:1407",
+   "symbol": "ZIMLAB",
+   "breakout": "2026-12-24",
+   "zone_low": 148.81,
+   "zone_high": 164.39,
+   "stop": 106.0,
+   "target": 269.46999999999997,
+   "applied": []
+  }
+ ],
+ "contacts": [
+  {
+   "id": "COFORGE:1405",
+   "symbol": "COFORGE",
+   "breakout": "2026-12-11",
+   "zone_low": 2108.0,
+   "zone_high": 2185.6,
+   "stop": 1489.4,
+   "target": 3363.1,
+   "applied": [],
+   "contact": "2026-12-24",
+   "close": 2180.0,
+   "volume_ratio": 0.4465437728008458,
+   "above_200dma": true
+  }
+ ]
+}

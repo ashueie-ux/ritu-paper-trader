@@ -1,0 +1,3 @@
+{"note": "NSE circular 173/2026. Only used to label the next session; the ledger uses the days NSE published prices for. special_sessions are extra trading days on a holiday or weekend. Add each one when NSE announces it, because a week only ends after its last session.",
+ "special_sessions": ["2027-10-29"],
+ "holidays": ["2026-12-25", "2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29"]}

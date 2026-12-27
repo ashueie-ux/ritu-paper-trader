@@ -1,0 +1,15 @@
+[
+ {"gate": "0. Rules written down", "limit": "Every rule can be computed", "result": "Yes", "status": "PASS"},
+ {"gate": "1. Engine correct", "limit": "Matches the original, never uses later prices", "result": "1,854 of 1,854 entries match. Return and worst fall match", "status": "PASS"},
+ {"gate": "2. Enough trades", "limit": "200 or more", "result": "235", "status": "PASS"},
+ {"gate": "2. Average result per trade", "limit": "Above 0R after costs", "result": "+0.70R", "status": "PASS"},
+ {"gate": "2. Winning years", "limit": "65% of years", "result": "6 of 10, and none was unseen", "status": "FAIL"},
+ {"gate": "2. Delisted stocks included", "limit": "Yes", "result": "No, only 6 of 2,674 stocks stop trading", "status": "FAIL"},
+ {"gate": "3. Costs doubled", "limit": "Still positive", "result": "+0.68R", "status": "PASS"},
+ {"gate": "3. Best 5% of trades removed", "limit": "Still positive", "result": "+0.45R", "status": "PASS"},
+ {"gate": "3. Each setting moved about 20%", "limit": "Still positive", "result": "Positive in all 14 cases", "status": "PASS"},
+ {"gate": "4. Beats random entries", "limit": "95% of random runs", "result": "99.4% overall, but 44% in 2017 to 2021", "status": "PASS"},
+ {"gate": "4. Risk that the filter was picked by luck", "limit": "Below 20%", "result": "60%", "status": "FAIL"},
+ {"gate": "4. Sharpe after counting all attempts", "limit": "Above 95%", "result": "93%", "status": "FAIL"},
+ {"gate": "5. Test on unseen years", "limit": "One clean run", "result": "No unseen years are left", "status": "UNKNOWN"}
+]

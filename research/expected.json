@@ -1,0 +1,83 @@
+{
+ "note": "Ranges from the 2017 to 2026 backtest, 12 orderings per book. 5% to 95% of rolling windows.",
+ "books": {
+  "A": {
+   "horizons": {
+    "21": {
+     "return_p5": -0.0757,
+     "return_p95": 0.0778,
+     "fall_p95": 0.0942
+    },
+    "63": {
+     "return_p5": -0.1086,
+     "return_p95": 0.1668,
+     "fall_p95": 0.1779
+    },
+    "126": {
+     "return_p5": -0.1468,
+     "return_p95": 0.2914,
+     "fall_p95": 0.2481
+    },
+    "252": {
+     "return_p5": -0.1716,
+     "return_p95": 0.5574,
+     "fall_p95": 0.3005
+    }
+   },
+   "expectancy_r": 0.735,
+   "expectancy_r_50_trades_p5": 0.304
+  },
+  "B": {
+   "horizons": {
+    "21": {
+     "return_p5": -0.0744,
+     "return_p95": 0.0788,
+     "fall_p95": 0.0982
+    },
+    "63": {
+     "return_p5": -0.1037,
+     "return_p95": 0.1864,
+     "fall_p95": 0.1662
+    },
+    "126": {
+     "return_p5": -0.131,
+     "return_p95": 0.3405,
+     "fall_p95": 0.2507
+    },
+    "252": {
+     "return_p5": -0.1491,
+     "return_p95": 0.666,
+     "fall_p95": 0.2949
+    }
+   },
+   "expectancy_r": 0.717,
+   "expectancy_r_50_trades_p5": 0.287
+  },
+  "C": {
+   "horizons": {
+    "21": {
+     "return_p5": -0.075,
+     "return_p95": 0.0793,
+     "fall_p95": 0.0979
+    },
+    "63": {
+     "return_p5": -0.1048,
+     "return_p95": 0.1866,
+     "fall_p95": 0.1662
+    },
+    "126": {
+     "return_p5": -0.141,
+     "return_p95": 0.3482,
+     "fall_p95": 0.2577
+    },
+    "252": {
+     "return_p5": -0.1658,
+     "return_p95": 0.6919,
+     "fall_p95": 0.3009
+    }
+   },
+   "expectancy_r": 0.749,
+   "expectancy_r_50_trades_p5": 0.307
+  }
+ }
+}

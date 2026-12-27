@@ -1,0 +1,13 @@
+{
+  "capital": 1000000,
+  "start_after": "2026-12-24",
+  "default": "B",
+  "books": [
+    {"id": "A", "role": "control", "label": "A: weekly retest", "created": "2026-12-24", "why": "The original rules without a volume filter",
+     "params": {"slots": 40, "partial": 0.25, "trail": 0.10, "volume_cap": null, "above_200dma": false}},
+    {"id": "B", "role": "default", "label": "B: quiet retest", "created": "2026-12-24", "why": "Best mix of return and fall in the backtest",
+     "params": {"slots": 40, "partial": 0.25, "trail": 0.10, "volume_cap": 1.10, "above_200dma": false}},
+    {"id": "C", "role": "comparison", "label": "C: B above 200-day average", "created": "2026-12-24", "why": "Does the owner's 200-day rule help?",
+     "params": {"slots": 40, "partial": 0.25, "trail": 0.10, "volume_cap": 1.10, "above_200dma": true}}
+  ]
+}
