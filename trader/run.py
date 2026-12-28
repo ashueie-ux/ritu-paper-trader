@@ -243,8 +243,15 @@ def live(path):
     if plan["for"] != str(now_ist().date()):
         print(f"The saved plan is for {plan['for']}, not today. No email.")
         return
+    # NSE's feed keeps showing the last session until the new one starts, so an NSE price needs today's time stamp.
+    stale = [s for s, v in px.items() if v.get("source") == "NSE" and str(v.get("time", ""))[:10] != plan["for"]]
+    px = {s: v for s, v in px.items() if s not in stale}
+    if stale:
+        print(f"NSE prices not from today, ignored: {', '.join(stale)}")
+    if not px and any(b["buy"] or b["sell"] for b in plan["books"].values()):
+        raise D.DataError("no opening price from today, from Groww or NSE")
     bad = [s for s, v in px.items() if not v.get("open") or not v.get("prev_close") or abs(v["open"] / v["prev_close"] - 1) > 0.21]
-    write(STATE / "live_opens.json", {"date": plan["for"], "open": {s: v["open"] for s, v in px.items() if s not in bad}})
+    write(STATE / "live_opens.json", {"date": plan["for"], "open": {s: v["open"] for s, v in px.items() if s not in bad}, "source": {s: v.get("source", "Groww") for s, v in px.items() if s not in bad}})
     report.morning_email(plan, px, bad)
 
 

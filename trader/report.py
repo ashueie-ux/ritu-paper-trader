@@ -177,7 +177,8 @@ def morning_email(plan, px, bad):
             what = "Sell at the open" if side == "SELL" else "Opened inside the zone" if r["zone_low"] <= v["open"] <= r["zone_high"] else "Opened outside the zone, no trade"
             rows.append([side, r["symbol"], v["open"], v.get("ltp", ""), what, ", ".join(ids)])
     inside = sum(r[4] == "Opened inside the zone" for r in rows)
-    parts = [h("Today's paper orders at Groww's opening prices"), table(["", "Stock", "Opened", "Now", "What it means", "Books"], rows),
+    source = " and ".join(sorted({v.get("source", "Groww") for v in px.values()}))
+    parts = [h(f"Today's paper orders at opening prices from {source}"), table(["", "Stock", "Opened", "Now", "What it means", "Books"], rows),
              "<p>Tonight's run books the trades at NSE's official opening price. A book with no free slot or cash can still miss a buy.</p>"]
     if bad:
         parts.append(f"<p>Price looked wrong and was ignored: {escape(', '.join(bad))}</p>")

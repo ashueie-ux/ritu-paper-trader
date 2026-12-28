@@ -4,7 +4,7 @@ import copy, json
 import pandas as pd
 import pytest
 
-from trader import data, ledger, records, review, risk, status
+from trader import data, ledger, records, report, review, risk, run, status
 from .fixtures import B, PARAMS, bar, book, history, panel
 
 CFG = {"capital": 1000000, "start_after": "", "books": [{"id": "A", "params": PARAMS}, {"id": "B", "params": B}]}
@@ -145,3 +145,26 @@ def test_agent_status(tmp_path):
     status.record(tmp_path, "auditor", "start", "2027-01-02T00:00:00Z")
     status.record(tmp_path, "auditor", "failed", "2027-01-02T01:00:00Z")
     assert json.loads((tmp_path / "docs" / "agents.json").read_text())["auditor"] == {"state": "failed", "started": "2027-01-02T00:00:00Z", "finished": "2027-01-02T01:00:00Z"}
+
+
+def test_morning_prices_fall_back_to_nse(monkeypatch, tmp_path, capsys):
+    today = str(run.now_ist().date())
+    order = {"symbol": "AAA", "zone_low": 95, "zone_high": 105, "stop": 80, "target": 130, "close": 100, "qty": 4}
+    (tmp_path / "plan.json").write_text(json.dumps({"for": today, "books": {"B": {"sell": [], "buy": [order]}}}))
+    monkeypatch.setattr(run, "STATE", tmp_path)
+    monkeypatch.setattr(report, "OUT", tmp_path)
+    quote = {"source": "NSE", "open": 101, "ltp": 102, "prev_close": 100, "time": today + " 09:34:10"}
+
+    def live(px):
+        (tmp_path / "live.json").write_text(json.dumps(px))
+        run.live(tmp_path / "live.json")
+        return json.loads((tmp_path / "email.json").read_text())["html"]
+
+    html = live({"AAA": quote})
+    assert "opening prices from NSE" in html and "Opened inside the zone" in html
+    assert "opening prices from Groww" in live({"AAA": {"open": 101, "ltp": 102, "prev_close": 100}})
+    (tmp_path / "email.json").unlink()
+    for px in ({"AAA": {**quote, "time": "2020-01-01 16:00:27"}}, {"AAA": {k: v for k, v in quote.items() if k != "time"}}, {}):
+        with pytest.raises(data.DataError):  # yesterday's price, no time stamp, nothing at all
+            live(px)
+    assert not (tmp_path / "email.json").exists()
