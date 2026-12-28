@@ -1,5 +1,5 @@
 {
- "last": "2026-12-24",
+ "last": "2026-12-28",
  "books": {
   "A": {
    "id": "A",
@@ -11,12 +11,32 @@
     "above_200dma": false
    },
    "capital": 1000000,
-   "cash": 1000000.0,
-   "equity": 1000000.0,
-   "peak": 1000000.0,
+   "cash": 975972.04,
+   "equity": 1000414.04,
+   "peak": 1000414.04,
    "max_drawdown": 0.0,
-   "last_date": null,
-   "positions": {},
+   "last_date": "2026-12-28",
+   "positions": {
+    "COFORGE": {
+     "plan": "COFORGE:1405",
+     "qty": 11,
+     "original": 11,
+     "entry_date": "2026-12-28",
+     "entry": 2180.0,
+     "paid": 24027.96,
+     "received": 0.0,
+     "risk": 7596.5999999999985,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "activated": null,
+     "peak": null,
+     "last": 2222.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    }
+   },
    "rng": {
     "bit_generator": "PCG64",
     "state": {
@@ -37,12 +57,32 @@
     "above_200dma": false
    },
    "capital": 1000000,
-   "cash": 1000000.0,
-   "equity": 1000000.0,
-   "peak": 1000000.0,
+   "cash": 975972.04,
+   "equity": 1000414.04,
+   "peak": 1000414.04,
    "max_drawdown": 0.0,
-   "last_date": null,
-   "positions": {},
+   "last_date": "2026-12-28",
+   "positions": {
+    "COFORGE": {
+     "plan": "COFORGE:1405",
+     "qty": 11,
+     "original": 11,
+     "entry_date": "2026-12-28",
+     "entry": 2180.0,
+     "paid": 24027.96,
+     "received": 0.0,
+     "risk": 7596.5999999999985,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "activated": null,
+     "peak": null,
+     "last": 2222.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    }
+   },
    "rng": {
     "bit_generator": "PCG64",
     "state": {
@@ -63,12 +103,32 @@
     "above_200dma": true
    },
    "capital": 1000000,
-   "cash": 1000000.0,
-   "equity": 1000000.0,
-   "peak": 1000000.0,
+   "cash": 975972.04,
+   "equity": 1000414.04,
+   "peak": 1000414.04,
    "max_drawdown": 0.0,
-   "last_date": null,
-   "positions": {},
+   "last_date": "2026-12-28",
+   "positions": {
+    "COFORGE": {
+     "plan": "COFORGE:1405",
+     "qty": 11,
+     "original": 11,
+     "entry_date": "2026-12-28",
+     "entry": 2180.0,
+     "paid": 24027.96,
+     "received": 0.0,
+     "risk": 7596.5999999999985,
+     "stop": 1489.4,
+     "target": 3363.1,
+     "activated": null,
+     "peak": null,
+     "last": 2222.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    }
+   },
    "rng": {
     "bit_generator": "PCG64",
     "state": {
@@ -432,16 +492,6 @@
    "applied": []
   },
   {
-   "id": "SHYAMMETL:1400",
-   "symbol": "SHYAMMETL",
-   "breakout": "2026-11-08",
-   "zone_low": 1200.2,
-   "zone_high": 1240.5,
-   "stop": 916.1,
-   "target": 1735.0,
-   "applied": []
-  },
-  {
    "id": "ASAHIINDIA:1401",
    "symbol": "ASAHIINDIA",
    "breakout": "2026-11-13",
@@ -489,16 +539,6 @@
    "zone_high": 768.0,
    "stop": 580.0,
    "target": 1153.9,
-   "applied": []
-  },
-  {
-   "id": "FINEORG:1403",
-   "symbol": "FINEORG",
-   "breakout": "2026-11-27",
-   "zone_low": 5410.5,
-   "zone_high": 5666.0,
-   "stop": 4692.0,
-   "target": 7476.0,
    "applied": []
   },
   {
@@ -579,16 +619,6 @@
    "zone_high": 838.8,
    "stop": 653.6,
    "target": 1268.3,
-   "applied": []
-  },
-  {
-   "id": "BOSCHLTD:1404",
-   "symbol": "BOSCHLTD",
-   "breakout": "2026-12-04",
-   "zone_low": 2540.0,
-   "zone_high": 2623.75,
-   "stop": 1985.25,
-   "target": 3817.0,
    "applied": []
   },
   {
@@ -872,16 +902,6 @@
    "applied": []
   },
   {
-   "id": "AEGISLOG:1407",
-   "symbol": "AEGISLOG",
-   "breakout": "2026-12-24",
-   "zone_low": 1422.0,
-   "zone_high": 1528.7,
-   "stop": 1080.2,
-   "target": 2481.3,
-   "applied": []
-  },
-  {
    "id": "APLLTD:1407",
    "symbol": "APLLTD",
    "breakout": "2026-12-24",
@@ -912,26 +932,6 @@
    "applied": []
   },
   {
-   "id": "FORCEMOT:1407",
-   "symbol": "FORCEMOT",
-   "breakout": "2026-12-24",
-   "zone_low": 24475.0,
-   "zone_high": 26450.0,
-   "stop": 16184.0,
-   "target": 36716.0,
-   "applied": []
-  },
-  {
-   "id": "LAURUSLABS:1407",
-   "symbol": "LAURUSLABS",
-   "breakout": "2026-12-24",
-   "zone_low": 2738.0,
-   "zone_high": 2846.0,
-   "stop": 1769.4,
-   "target": 4774.05,
-   "applied": []
-  },
-  {
    "id": "LUMAXTECH:1407",
    "symbol": "LUMAXTECH",
    "breakout": "2026-12-24",
@@ -954,17 +954,45 @@
  ],
  "contacts": [
   {
-   "id": "COFORGE:1405",
-   "symbol": "COFORGE",
-   "breakout": "2026-12-11",
-   "zone_low": 2108.0,
-   "zone_high": 2185.6,
-   "stop": 1489.4,
-   "target": 3363.1,
+   "id": "AEGISLOG:1407",
+   "symbol": "AEGISLOG",
+   "breakout": "2026-12-24",
+   "zone_low": 1422.0,
+   "zone_high": 1528.7,
+   "stop": 1080.2,
+   "target": 2481.3,
    "applied": [],
-   "contact": "2026-12-24",
-   "close": 2180.0,
-   "volume_ratio": 0.4465437728008458,
+   "contact": "2026-12-28",
+   "close": 1543.0,
+   "volume_ratio": 1.0348064147460698,
+   "above_200dma": true
+  },
+  {
+   "id": "FORCEMOT:1407",
+   "symbol": "FORCEMOT",
+   "breakout": "2026-12-24",
+   "zone_low": 24475.0,
+   "zone_high": 26450.0,
+   "stop": 16184.0,
+   "target": 36716.0,
+   "applied": [],
+   "contact": "2026-12-28",
+   "close": 26625.0,
+   "volume_ratio": 0.6349754931729454,
+   "above_200dma": true
+  },
+  {
+   "id": "LAURUSLABS:1407",
+   "symbol": "LAURUSLABS",
+   "breakout": "2026-12-24",
+   "zone_low": 2738.0,
+   "zone_high": 2846.0,
+   "stop": 1769.4,
+   "target": 4774.05,
+   "applied": [],
+   "contact": "2026-12-28",
+   "close": 2840.0,
+   "volume_ratio": 0.8304570110702039,
    "above_200dma": true
   }
  ],

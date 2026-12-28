@@ -1,1 +1,7 @@
 date,event,plan,symbol,breakout,zone_low,zone_high,stop,target,volume_ratio,above_200dma,reason
+2026-12-28,contact,AEGISLOG:1407,AEGISLOG,2026-12-24,1422.0,1528.7,1080.2,2481.3,1.0348064147460698,True,
+2026-12-28,contact,FORCEMOT:1407,FORCEMOT,2026-12-24,24475.0,26450.0,16184.0,36716.0,0.6349754931729454,True,
+2026-12-28,contact,LAURUSLABS:1407,LAURUSLABS,2026-12-24,2738.0,2846.0,1769.4,4774.05,0.8304570110702039,True,
+2026-12-28,retired,SHYAMMETL:1400,SHYAMMETL,,,,,,,,"retest, but not in the top 500"
+2026-12-28,retired,FINEORG:1403,FINEORG,,,,,,,,reached the target before a retest
+2026-12-28,retired,BOSCHLTD:1404,BOSCHLTD,,,,,,,,reached the target before a retest
