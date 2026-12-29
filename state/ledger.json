@@ -1,5 +1,5 @@
 {
- "last": "2026-12-28",
+ "last": "2026-12-29",
  "books": {
   "A": {
    "id": "A",
@@ -11,11 +11,11 @@
     "above_200dma": false
    },
    "capital": 1000000,
-   "cash": 975972.04,
-   "equity": 1000414.04,
-   "peak": 1000414.04,
+   "cash": 953198.584,
+   "equity": 1000900.184,
+   "peak": 1000900.184,
    "max_drawdown": 0.0,
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -30,7 +30,26 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2222.0,
+     "last": 2248.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    },
+    "LAURUSLABS": {
+     "plan": "LAURUSLABS:1407",
+     "qty": 8,
+     "original": 8,
+     "entry_date": "2026-12-29",
+     "entry": 2841.0,
+     "paid": 22773.456,
+     "received": 0.0,
+     "risk": 8572.8,
+     "stop": 1769.4,
+     "target": 4774.05,
+     "activated": null,
+     "peak": null,
+     "last": 2871.7,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -57,11 +76,11 @@
     "above_200dma": false
    },
    "capital": 1000000,
-   "cash": 975972.04,
-   "equity": 1000414.04,
-   "peak": 1000414.04,
+   "cash": 953198.584,
+   "equity": 1000900.184,
+   "peak": 1000900.184,
    "max_drawdown": 0.0,
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -76,7 +95,26 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2222.0,
+     "last": 2248.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    },
+    "LAURUSLABS": {
+     "plan": "LAURUSLABS:1407",
+     "qty": 8,
+     "original": 8,
+     "entry_date": "2026-12-29",
+     "entry": 2841.0,
+     "paid": 22773.456,
+     "received": 0.0,
+     "risk": 8572.8,
+     "stop": 1769.4,
+     "target": 4774.05,
+     "activated": null,
+     "peak": null,
+     "last": 2871.7,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -103,11 +141,11 @@
     "above_200dma": true
    },
    "capital": 1000000,
-   "cash": 975972.04,
-   "equity": 1000414.04,
-   "peak": 1000414.04,
+   "cash": 953198.584,
+   "equity": 1000900.184,
+   "peak": 1000900.184,
    "max_drawdown": 0.0,
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -122,7 +160,26 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2222.0,
+     "last": 2248.0,
+     "queue": null,
+     "why": null,
+     "idle": 0,
+     "applied": []
+    },
+    "LAURUSLABS": {
+     "plan": "LAURUSLABS:1407",
+     "qty": 8,
+     "original": 8,
+     "entry_date": "2026-12-29",
+     "entry": 2841.0,
+     "paid": 22773.456,
+     "received": 0.0,
+     "risk": 8572.8,
+     "stop": 1769.4,
+     "target": 4774.05,
+     "activated": null,
+     "peak": null,
+     "last": 2871.7,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -672,16 +729,6 @@
    "applied": []
   },
   {
-   "id": "KRISHNADEF:1404",
-   "symbol": "KRISHNADEF",
-   "breakout": "2026-12-04",
-   "zone_low": 1366.0,
-   "zone_high": 1400.0,
-   "stop": 965.3,
-   "target": 2135.0,
-   "applied": []
-  },
-  {
    "id": "MANAKSTEEL:1404",
    "symbol": "MANAKSTEEL",
    "breakout": "2026-12-04",
@@ -952,49 +999,6 @@
    "applied": []
   }
  ],
- "contacts": [
-  {
-   "id": "AEGISLOG:1407",
-   "symbol": "AEGISLOG",
-   "breakout": "2026-12-24",
-   "zone_low": 1422.0,
-   "zone_high": 1528.7,
-   "stop": 1080.2,
-   "target": 2481.3,
-   "applied": [],
-   "contact": "2026-12-28",
-   "close": 1543.0,
-   "volume_ratio": 1.0348064147460698,
-   "above_200dma": true
-  },
-  {
-   "id": "FORCEMOT:1407",
-   "symbol": "FORCEMOT",
-   "breakout": "2026-12-24",
-   "zone_low": 24475.0,
-   "zone_high": 26450.0,
-   "stop": 16184.0,
-   "target": 36716.0,
-   "applied": [],
-   "contact": "2026-12-28",
-   "close": 26625.0,
-   "volume_ratio": 0.6349754931729454,
-   "above_200dma": true
-  },
-  {
-   "id": "LAURUSLABS:1407",
-   "symbol": "LAURUSLABS",
-   "breakout": "2026-12-24",
-   "zone_low": 2738.0,
-   "zone_high": 2846.0,
-   "stop": 1769.4,
-   "target": 4774.05,
-   "applied": [],
-   "contact": "2026-12-28",
-   "close": 2840.0,
-   "volume_ratio": 0.8304570110702039,
-   "above_200dma": true
-  }
- ],
+ "contacts": [],
  "final_week": 1407
 }

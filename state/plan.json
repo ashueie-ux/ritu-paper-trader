@@ -1,103 +1,19 @@
 {
- "as_of": "2026-12-28",
- "for": "2026-12-29",
- "waiting": 81,
+ "as_of": "2026-12-29",
+ "for": "2026-12-30",
+ "waiting": 80,
  "books": {
   "A": {
    "sell": [],
-   "buy": [
-    {
-     "symbol": "AEGISLOG",
-     "zone_low": 1422.0,
-     "zone_high": 1528.7,
-     "stop": 1080.2,
-     "target": 2481.3,
-     "close": 1543.0,
-     "qty": 16
-    },
-    {
-     "symbol": "FORCEMOT",
-     "zone_low": 24475.0,
-     "zone_high": 26450.0,
-     "stop": 16184.0,
-     "target": 36716.0,
-     "close": 26625.0,
-     "qty": 0
-    },
-    {
-     "symbol": "LAURUSLABS",
-     "zone_low": 2738.0,
-     "zone_high": 2846.0,
-     "stop": 1769.4,
-     "target": 4774.05,
-     "close": 2840.0,
-     "qty": 8
-    }
-   ]
+   "buy": []
   },
   "B": {
    "sell": [],
-   "buy": [
-    {
-     "symbol": "AEGISLOG",
-     "zone_low": 1422.0,
-     "zone_high": 1528.7,
-     "stop": 1080.2,
-     "target": 2481.3,
-     "close": 1543.0,
-     "qty": 16
-    },
-    {
-     "symbol": "FORCEMOT",
-     "zone_low": 24475.0,
-     "zone_high": 26450.0,
-     "stop": 16184.0,
-     "target": 36716.0,
-     "close": 26625.0,
-     "qty": 0
-    },
-    {
-     "symbol": "LAURUSLABS",
-     "zone_low": 2738.0,
-     "zone_high": 2846.0,
-     "stop": 1769.4,
-     "target": 4774.05,
-     "close": 2840.0,
-     "qty": 8
-    }
-   ]
+   "buy": []
   },
   "C": {
    "sell": [],
-   "buy": [
-    {
-     "symbol": "AEGISLOG",
-     "zone_low": 1422.0,
-     "zone_high": 1528.7,
-     "stop": 1080.2,
-     "target": 2481.3,
-     "close": 1543.0,
-     "qty": 16
-    },
-    {
-     "symbol": "FORCEMOT",
-     "zone_low": 24475.0,
-     "zone_high": 26450.0,
-     "stop": 16184.0,
-     "target": 36716.0,
-     "close": 26625.0,
-     "qty": 0
-    },
-    {
-     "symbol": "LAURUSLABS",
-     "zone_low": 2738.0,
-     "zone_high": 2846.0,
-     "stop": 1769.4,
-     "target": 4774.05,
-     "close": 2840.0,
-     "qty": 8
-    }
-   ]
+   "buy": []
   }
  }
 }
