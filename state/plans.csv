@@ -6,3 +6,11 @@ date,event,plan,symbol,breakout,zone_low,zone_high,stop,target,volume_ratio,abov
 2026-12-28,retired,FINEORG:1403,FINEORG,,,,,,,,reached the target before a retest
 2026-12-28,retired,BOSCHLTD:1404,BOSCHLTD,,,,,,,,reached the target before a retest
 2026-12-29,retired,KRISHNADEF:1404,KRISHNADEF,,,,,,,,"retest, but not in the top 500"
+2026-12-30,contact,CUPID:1395,CUPID,2026-10-01,293.88,299.0,111.71,556.18,5.1694403846657435,True,
+2026-12-30,contact,SBC:1405,SBC,2026-12-11,71.06,73.5,33.56,122.73,3.0928772573544525,True,
+2026-12-30,contact,DATAPATTNS:1406,DATAPATTNS,2026-12-18,4829.9,5000.0,3602.0,7869.0,0.4982391570519193,True,
+2026-12-30,contact,ACUTAAS:1407,ACUTAAS,2026-12-24,4265.4,4382.3,3031.1,7194.6,2.187254314921067,True,
+2026-12-30,retired,STYLEBAAZA:1404,STYLEBAAZA,,,,,,,,"retest, but not in the top 500"
+2026-12-30,retired,NELCAST:1405,NELCAST,,,,,,,,"retest, but not in the top 500"
+2026-12-30,retired,BLSE:1406,BLSE,,,,,,,,"retest, but not in the top 500"
+2026-12-30,retired,ZIMLAB:1407,ZIMLAB,,,,,,,,"retest, but not in the top 500"
