@@ -14,3 +14,6 @@ date,event,plan,symbol,breakout,zone_low,zone_high,stop,target,volume_ratio,abov
 2026-12-30,retired,NELCAST:1405,NELCAST,,,,,,,,"retest, but not in the top 500"
 2026-12-30,retired,BLSE:1406,BLSE,,,,,,,,"retest, but not in the top 500"
 2026-12-30,retired,ZIMLAB:1407,ZIMLAB,,,,,,,,"retest, but not in the top 500"
+2026-12-31,contact,TFCILTD:1389,TFCILTD,2026-08-21,117.99,119.5,64.1,188.0,2.044770112962894,False,
+2026-12-31,retired,CENTUM:1406,CENTUM,,,,,,,,"retest, but not in the top 500"
+2026-12-31,retired,APLLTD:1407,APLLTD,,,,,,,,"retest, but not in the top 500"
