@@ -1,8 +1,8 @@
 {
  "morning": {
-  "state": "working",
+  "state": "done",
   "started": "2027-01-01T04:04:52Z",
-  "finished": null
+  "finished": "2027-01-01T04:05:35Z"
  },
  "evening": {
   "state": "done",
