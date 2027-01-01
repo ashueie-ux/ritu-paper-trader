@@ -5,8 +5,8 @@
   "finished": "2027-01-01T04:05:35Z"
  },
  "evening": {
-  "state": "done",
-  "started": "2026-12-31T13:18:50Z",
-  "finished": "2026-12-31T13:21:24Z"
+  "state": "working",
+  "started": "2027-01-01T13:18:52Z",
+  "finished": null
  }
 }
