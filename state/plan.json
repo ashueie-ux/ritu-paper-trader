@@ -1,25 +1,35 @@
 {
- "as_of": "2026-12-31",
- "for": "2027-01-01",
- "waiting": 69,
+ "as_of": "2027-01-01",
+ "for": "2027-01-04",
+ "waiting": 82,
  "books": {
   "A": {
    "sell": [],
    "buy": [
     {
-     "symbol": "TFCILTD",
-     "zone_low": 117.99,
-     "zone_high": 119.5,
-     "stop": 64.1,
-     "target": 188.0,
-     "close": 99.9,
-     "qty": 208
+     "symbol": "HEGAM",
+     "zone_low": 293.36,
+     "zone_high": 317.4,
+     "stop": 191.71,
+     "target": 466.71,
+     "close": 309.9,
+     "qty": 78
     }
    ]
   },
   "B": {
    "sell": [],
-   "buy": []
+   "buy": [
+    {
+     "symbol": "HEGAM",
+     "zone_low": 293.36,
+     "zone_high": 317.4,
+     "stop": 191.71,
+     "target": 466.71,
+     "close": 309.9,
+     "qty": 78
+    }
+   ]
   },
   "C": {
    "sell": [],

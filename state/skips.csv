@@ -14,3 +14,6 @@ date,book,symbol,plan,reason
 2026-12-31,C,ACUTAAS,ACUTAAS:1407,"retest volume 2.19x average, limit 1.10x"
 2026-12-31,C,CUPID,CUPID:1395,"retest volume 5.17x average, limit 1.10x"
 2026-12-31,C,SBC,SBC:1405,"retest volume 3.09x average, limit 1.10x"
+2027-01-01,A,TFCILTD,TFCILTD:1389,no usable opening price
+2027-01-01,B,TFCILTD,TFCILTD:1389,"retest volume 2.04x average, limit 1.10x"
+2027-01-01,C,TFCILTD,TFCILTD:1389,retest close not above its 200-day average

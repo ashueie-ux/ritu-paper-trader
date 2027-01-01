@@ -1,5 +1,5 @@
 {
- "last": "2026-12-31",
+ "last": "2027-01-01",
  "books": {
   "A": {
    "id": "A",
@@ -12,10 +12,10 @@
    },
    "capital": 1000000,
    "cash": 928489.2640000001,
-   "equity": 1000550.2640000001,
+   "equity": 1000412.6640000001,
    "peak": 1000900.184,
    "max_drawdown": 0.0014488957272486003,
-   "last_date": "2026-12-31",
+   "last_date": "2027-01-01",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -30,7 +30,7 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2290.0,
+     "last": 2271.2,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -49,7 +49,7 @@
      "target": 4774.05,
      "activated": null,
      "peak": null,
-     "last": 2687.0,
+     "last": 2701.9,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -68,7 +68,7 @@
      "target": 7869.0,
      "activated": null,
      "peak": null,
-     "last": 5075.0,
+     "last": 5065.0,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -96,10 +96,10 @@
    },
    "capital": 1000000,
    "cash": 928489.2640000001,
-   "equity": 1000550.2640000001,
+   "equity": 1000412.6640000001,
    "peak": 1000900.184,
    "max_drawdown": 0.0014488957272486003,
-   "last_date": "2026-12-31",
+   "last_date": "2027-01-01",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -114,7 +114,7 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2290.0,
+     "last": 2271.2,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -133,7 +133,7 @@
      "target": 4774.05,
      "activated": null,
      "peak": null,
-     "last": 2687.0,
+     "last": 2701.9,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -152,7 +152,7 @@
      "target": 7869.0,
      "activated": null,
      "peak": null,
-     "last": 5075.0,
+     "last": 5065.0,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -180,10 +180,10 @@
    },
    "capital": 1000000,
    "cash": 928489.2640000001,
-   "equity": 1000550.2640000001,
+   "equity": 1000412.6640000001,
    "peak": 1000900.184,
    "max_drawdown": 0.0014488957272486003,
-   "last_date": "2026-12-31",
+   "last_date": "2027-01-01",
    "positions": {
     "COFORGE": {
      "plan": "COFORGE:1405",
@@ -198,7 +198,7 @@
      "target": 3363.1,
      "activated": null,
      "peak": null,
-     "last": 2290.0,
+     "last": 2271.2,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -217,7 +217,7 @@
      "target": 4774.05,
      "activated": null,
      "peak": null,
-     "last": 2687.0,
+     "last": 2701.9,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -236,7 +236,7 @@
      "target": 7869.0,
      "activated": null,
      "peak": null,
-     "last": 5075.0,
+     "last": 5065.0,
      "queue": null,
      "why": null,
      "idle": 0,
@@ -746,16 +746,6 @@
    "applied": []
   },
   {
-   "id": "HEGAM:1404",
-   "symbol": "HEGAM",
-   "breakout": "2026-12-04",
-   "zone_low": 293.36,
-   "zone_high": 317.4,
-   "stop": 191.71,
-   "target": 466.7099999999999,
-   "applied": []
-  },
-  {
    "id": "ICIL:1404",
    "symbol": "ICIL",
    "breakout": "2026-12-04",
@@ -944,23 +934,163 @@
    "stop": 1711.3,
    "target": 3854.4000000000005,
    "applied": []
+  },
+  {
+   "id": "DIVISLAB:1408",
+   "symbol": "DIVISLAB",
+   "breakout": "2027-01-01",
+   "zone_low": 12929.0,
+   "zone_high": 13040.0,
+   "stop": 8457.5,
+   "target": 20432.5,
+   "applied": []
+  },
+  {
+   "id": "EICHERMOT:1408",
+   "symbol": "EICHERMOT",
+   "breakout": "2027-01-01",
+   "zone_low": 8490.0,
+   "zone_high": 8530.0,
+   "stop": 6767.5,
+   "target": 10618.0,
+   "applied": []
+  },
+  {
+   "id": "EIMCOELECO:1408",
+   "symbol": "EIMCOELECO",
+   "breakout": "2027-01-01",
+   "zone_low": 2941.1,
+   "zone_high": 3019.9,
+   "stop": 2025.0,
+   "target": 4634.3,
+   "applied": []
+  },
+  {
+   "id": "ENDURANCE:1408",
+   "symbol": "ENDURANCE",
+   "breakout": "2027-01-01",
+   "zone_low": 2972.0,
+   "zone_high": 3079.9,
+   "stop": 2202.0,
+   "target": 4017.0,
+   "applied": []
+  },
+  {
+   "id": "ETERNAL:1408",
+   "symbol": "ETERNAL",
+   "breakout": "2027-01-01",
+   "zone_low": 410.25,
+   "zone_high": 414.0,
+   "stop": 301.75,
+   "target": 615.4,
+   "applied": []
+  },
+  {
+   "id": "GLENMARK:1408",
+   "symbol": "GLENMARK",
+   "breakout": "2027-01-01",
+   "zone_low": 3292.8,
+   "zone_high": 3355.2,
+   "stop": 2101.6,
+   "target": 4868.4,
+   "applied": []
+  },
+  {
+   "id": "HARSHA:1408",
+   "symbol": "HARSHA",
+   "breakout": "2027-01-01",
+   "zone_low": 520.15,
+   "zone_high": 523.8,
+   "stop": 396.25,
+   "target": 734.3,
+   "applied": []
+  },
+  {
+   "id": "HONASA:1408",
+   "symbol": "HONASA",
+   "breakout": "2027-01-01",
+   "zone_low": 575.35,
+   "zone_high": 584.2,
+   "stop": 413.85,
+   "target": 907.6000000000001,
+   "applied": []
+  },
+  {
+   "id": "KRISHANA:1408",
+   "symbol": "KRISHANA",
+   "breakout": "2027-01-01",
+   "zone_low": 253.5,
+   "zone_high": 256.61,
+   "stop": 171.21,
+   "target": 422.36,
+   "applied": []
+  },
+  {
+   "id": "MOTILALOFS:1408",
+   "symbol": "MOTILALOFS",
+   "breakout": "2027-01-01",
+   "zone_low": 1316.7,
+   "zone_high": 1330.0,
+   "stop": 886.75,
+   "target": 2045.1,
+   "applied": []
+  },
+  {
+   "id": "NYKAA:1408",
+   "symbol": "NYKAA",
+   "breakout": "2027-01-01",
+   "zone_low": 385.0,
+   "zone_high": 387.0,
+   "stop": 311.4,
+   "target": 542.0,
+   "applied": []
+  },
+  {
+   "id": "PPLPHARMA:1408",
+   "symbol": "PPLPHARMA",
+   "breakout": "2027-01-01",
+   "zone_low": 273.77,
+   "zone_high": 276.4,
+   "stop": 185.02,
+   "target": 420.49999999999994,
+   "applied": []
+  },
+  {
+   "id": "SONACOMS:1408",
+   "symbol": "SONACOMS",
+   "breakout": "2027-01-01",
+   "zone_low": 985.0,
+   "zone_high": 1013.4,
+   "stop": 741.3,
+   "target": 1589.1,
+   "applied": []
+  },
+  {
+   "id": "STARHEALTH:1408",
+   "symbol": "STARHEALTH",
+   "breakout": "2027-01-01",
+   "zone_low": 605.7,
+   "zone_high": 646.0,
+   "stop": 502.6,
+   "target": 875.45,
+   "applied": []
   }
  ],
  "contacts": [
   {
-   "id": "TFCILTD:1389",
-   "symbol": "TFCILTD",
-   "breakout": "2026-08-21",
-   "zone_low": 117.99,
-   "zone_high": 119.5,
-   "stop": 64.1,
-   "target": 188.0,
+   "id": "HEGAM:1404",
+   "symbol": "HEGAM",
+   "breakout": "2026-12-04",
+   "zone_low": 293.36,
+   "zone_high": 317.4,
+   "stop": 191.71,
+   "target": 466.7099999999999,
    "applied": [],
-   "contact": "2026-12-31",
-   "close": 99.9,
-   "volume_ratio": 2.044770112962894,
+   "contact": "2027-01-01",
+   "close": 309.9,
+   "volume_ratio": 0.5863644908597431,
    "above_200dma": false
   }
  ],
- "final_week": 1407
+ "final_week": 1408
 }
