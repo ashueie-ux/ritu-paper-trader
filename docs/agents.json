@@ -13,5 +13,10 @@
   "state": "done",
   "started": "2027-01-02T05:09:03Z",
   "finished": "2027-01-02T05:09:34Z"
+ },
+ "auditor": {
+  "state": "working",
+  "started": "2027-01-02T05:53:43Z",
+  "finished": null
  }
 }
