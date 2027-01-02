@@ -168,3 +168,12 @@ def test_morning_prices_fall_back_to_nse(monkeypatch, tmp_path, capsys):
         with pytest.raises(data.DataError):  # yesterday's price, no time stamp, nothing at all
             live(px)
     assert not (tmp_path / "email.json").exists()
+
+
+@pytest.mark.parametrize("reason, group", [
+    ("opened at 1542.00, outside the zone", "opened outside the buy zone"),
+    ("retest volume 2.19x average, limit 1.10x", "retest volume above the limit"),
+    ("retest close not above its 200-day average", "retest close not above its 200-day average"),
+    ("no usable opening price", "no usable opening price")])
+def test_skip_reasons_read_well_in_the_weekly_email(reason, group):
+    assert report.skip_group(reason) == group
