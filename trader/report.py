@@ -20,6 +20,15 @@ def _csv(name):
     return pd.read_csv(p) if p.exists() else pd.DataFrame(columns=records.FIELDS[name])
 
 
+def skip_group(reason):
+    """Drops the per-stock numbers from a skip reason, so that the same reason counts together."""
+    if reason.startswith("opened at "):
+        return "opened outside the buy zone"
+    if reason.startswith("retest volume "):
+        return "retest volume above the limit"
+    return reason
+
+
 def rupees(x):
     """Indian digit grouping: 12,34,567."""
     n = f"{abs(round(x))}"
@@ -208,7 +217,7 @@ def weekly_email():
         parts += [h("Closed this week"), table(["Stock", "Result", "Why", "Book"], [[r.symbol, pct(r.pnl_pct), r.reason, r.book] for r in closed.itertuples()])]
     w = sk[sk.date >= monday]
     if len(w):
-        n = w.assign(reason=w.reason.str.replace(r"[\d.]+x? ?", "", regex=True).str.split(",").str[0]).groupby("reason").size().sort_values(ascending=False)
+        n = w.assign(reason=w.reason.map(skip_group)).groupby("reason").size().sort_values(ascending=False)
         parts += [h("Retests not bought"), lst([f"{k}: {v}" for k, v in n.items()])]
     b = next(p for p in d["books"] if p["id"] == d["default"])
     parts += [h("Progress to the paper gate"), lst([f"{k}: {'yes' if v else 'not yet'}" for k, v in b["gate6"].items()]), f"<p>Book {b['id']} has run {b['sessions']} sessions and closed {b['closed']} trades.</p>"]
